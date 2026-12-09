@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PokéCards TCG</title>
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <!-- FONTS -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=K2D:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800&family=Quantico:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/cards.css">
+    <link rel="stylesheet" href="css/responsivo.css">
+</head>
+<body>
+      <!-- === HEADER ==== -->
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <a href="#inicio">
+                    <img src="img/logo-recortada.png" alt="Pokémon">
+                </a>
+            </div>
+
+            <!-- Botão do menu (só aparece no celular) -->
+            <button class="menu-icone" id="botao-menu" aria-label="Abrir menu">
+                <i class="bi bi-list"></i>
+                <i class="bi bi-x-lg"></i>
+            </button>
+
+            <nav class="menu">
+                <ul class="menu-list">
+                    <li><a href="#inicio">Início</a></li>
+                    <li><a href="pages/fogo.html">Fogo</a></li>
+                    <li><a href="pages/agua.html">Água</a></li>
+                    <li><a href="pages/terra.html">Terra</a></li>
+                    <li><a href="pages/planta.html">Planta</a></li>
+                    <li><a href="equipe.html">Equipe</a></li>
+                </ul>
+            </nav>
+        </div>
+        
+    </header>
+
+    <!-- === HERO ==== -->
+
+    <section class="hero" id="inicio">
+        
+        <div class="hero-text">
+            <h1 class="hero-title">Explore o mundo <br> Pokémon!</h1>
+            <p class="hero-description">Explore diferentes Pokémon, conheça suas características e
+            descubra o que torna cada elemento especial. No PokéCards, os personagens ganham
+            destaque em cartas colecionáveis, organizadas para proporcionar uma experiência de
+            descoberta e exploração.</p>
+            <a href="#categorias" class="hero-button">Explorar categorias</a>
+        </div>
+        <!-- <div class="img-hero">
+            <img src="img/hero.png" alt="Pokemon">
+        </div> -->  <!--COLOQUEI A IMAGEM NO CSS-->
+    </section>
+
+  <!-- === SOBRE ==== -->
+
+  <section class="sobre" id="sobre">
+    <div class="title-img">
+        <img src="img/title-sobre.png" alt="Conheça o projeto">
+    </div>
+    <div class="information">
+        <p>O PokéCards TCG é um portal desenvolvido para reunir e apresentar diferentes Pokémon em um 
+        formato inspirado nas tradicionais cartas colecionáveis. Organizados em quatro categorias elementais 
+        — Fogo, Água, Terra e Planta —, os personagens podem ser explorados individualmente, permitindo 
+        que os usuários conheçam suas informações e características. A proposta é transformar a consulta de dados em uma 
+        experiência visual e interativa, aproximando os usuários do universo Pokémon por meio da tecnologia.</p>
+    </div>
+  </section>
+
+  <!-- TECNOLOGIAS UTILIZADAS -->
+  <section class="tecnologias" id="tecnologias">
+    <div class="titulo-tecnologia">
+      <img src="img/title-tecnologias.png" alt="Tecnologias">
+    </div>
+
+     <div class="container-tecnologias">
+    <div class="card-tecnologia html ">
+        <img src="img/html.png" alt="HTML">
+
+        <div class="descricao">
+            <p>Responsável pela estruturação do portal, organização das seções e definição dos elementos que compõem cada página.</p>
+        </div>
+    </div>
+
+    <div class="card-tecnologia css">
+        <img src="img/css.png" alt="CSS">
+
+        <div class="descricao">
+            <p>Utilizado para desenvolver a identidade visual, estilizar os componentes, organizar o layout e adaptar a interface a diferentes dispositivos.</p>
+        </div>
+    </div>
+
+     <div class="card-tecnologia js">
+        <img src="img/js.png" alt="JavaScript">
+
+        <div class="descricao">
+            <p>Responsável pela comunicação com a PokéAPI, processamento das informações recebidas e criação dinâmica das cartas de Pokémon.</p>
+        </div>
+    </div>
+
+    </div>
+  </section>
+
+   <!-- === POKÉAPI === -->
+  <section class="poke-api" id="pokeapi">
+
+    <div class="fundo-roxo"></div>
+
+    <div class="imagem-pokemon">
+        <img src="img/pokemon.png" alt="Mewtwo com o logo da PokéAPI">
+    </div>
+
+    <div class="escritas-poke-api">
+
+        <h2>De onde vêm as informações dos Pokémon?</h2>
+
+        <p>
+            O PokéCards TCG utiliza a PokéAPI como fonte de dados para apresentar as informações dos personagens.
+            Trata-se de uma API REST pública que disponibiliza dados do universo Pokémon, incluindo nomes,
+            identificadores, tipos e imagens, por meio de respostas estruturadas em formato JSON.
+        </p>
+
+        <p>
+            A comunicação com a API é realizada por meio de requisições HTTP, permitindo que o JavaScript
+            consulte e processe as informações recebidas. Dessa forma, as cartas são geradas dinamicamente
+            nas páginas de cada categoria, sem a necessidade de cadastrar manualmente os dados de cada Pokémon.
+        </p>
+
+        <a href="https://pokeapi.co/" target="_blank" rel="noopener noreferrer" class="link-pokeapi">
+            <i class="bi bi-arrow-up-right"></i>
+            Conheça a PokéAPI
+        </a>
+
+    </div>
+
+  </section>
+
+    <section class="categorias" id="categorias">
+
+    <!-- Topo -->
+    <div class="topo">
+      <img src="img/titulo-escolha-sua-categoria.png" alt="Escolha sua Categoria" class="titulo">
+      <p class="descricao-categoria">
+        Cada Pokémon possui características próprias. Explore as categorias
+        disponíveis e conheça os personagens que fazem parte de cada elemento.
+      </p>
+    </div>
+
+    <!-- Cards -->
+    <div class="grid">
+
+      <!-- Água -->
+      <div class="card agua esquerda">
+        <img src="img/vaporeon.png" alt="Vaporeon" class="pokemon">
+        <div class="texto">
+          <h2>Água</h2>
+          <p>Pokémon com habilidades e características aquáticas.</p>
+          <a href="pages/agua.html" class="botao">
+            <i class="bi bi-arrow-right-circle"></i>
+            Descubra os de Água
+          </a>
+        </div>
+      </div>
+
+      <!-- Fogo -->
+      <div class="card fogo direita">
+        <img src="img/charmander.png" alt="Charmander" class="pokemon">
+        <div class="texto">
+          <h2>Fogo</h2>
+          <p>Pokémon associados às chamas, ao calor e à energia.</p>
+          <a href="pages/fogo.html" class="botao">
+            <i class="bi bi-arrow-right-circle"></i>
+            Descubra os de Fogo
+          </a>
+        </div>
+      </div>
+
+      <!-- Planta -->
+      <div class="card planta esquerda">
+        <img src="img/bulbasaur.png" alt="Bulbasaur" class="pokemon">
+        <div class="texto">
+          <h2>Planta</h2>
+          <p>Pokémon ligados à natureza e ao mundo vegetal.</p>
+          <a href="pages/planta.html" class="botao">
+            <i class="bi bi-arrow-right-circle"></i>
+            Descubra os de Planta
+          </a>
+        </div>
+      </div>
+
+      <!-- Terra -->
+      <div class="card terra direita">
+        <img src="img/sandslash.png" alt="Sandslash" class="pokemon">
+        <div class="texto">
+          <h2>Terra</h2>
+          <p>Pokémon relacionados ao solo e às forças terrestres.</p>
+          <a href="pages/terra.html" class="botao">
+            <i class="bi bi-arrow-right-circle"></i>
+            Descubra os de Terra
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="rodape">
+    <div class="rodape-conteudo">
+
+      <!-- Logo e descrição -->
+      <div class="rodape-marca">
+        <img src="img/logo-recortada.png" alt="Pokémon" class="logo-footer">
+        <p>
+          Explore o universo Pokémon, conheça diferentes personagens
+          e descubra novas cartas em cada categoria.
+        </p>
+      </div>
+
+      <!-- Coluna Explorar -->
+      <div class="rodape-coluna">
+        <h3>Explorar</h3>
+        <ul>
+          <li><a href="#inicio">Início</a></li>
+          <li><a href="pages/fogo.html">Pokémon de Fogo</a></li>
+          <li><a href="pages/agua.html">Pokémon de Água</a></li>
+          <li><a href="pages/planta.html">Pokémon de Planta</a></li>
+          <li><a href="pages/terra.html">Pokémon de Terra</a></li>
+        </ul>
+      </div>
+
+      <!-- Coluna Projeto -->
+      <div class="rodape-coluna">
+        <h3>Projeto</h3>
+        <ul>
+          <li><a href="#sobre">Sobre o projeto</a></li>
+          <li><a href="#tecnologias">Tecnologias utilizadas</a></li>
+          <li><a href="equipe.html">Nossa equipe</a></li>
+          <li><a href="https://pokeapi.co" target="_blank" rel="noopener noreferrer">PokéAPI</a></li>
+        </ul>
+      </div>
+
+    </div>
+
+    <!-- Direitos -->
+    <div class="rodape-final">
+      <p>© 2026 PokéCards TCG. Todos os direitos reservados.</p>
+      <p>Projeto desenvolvido por INOVA DEV.</p>
+    </div>
+  </footer>
+
+  <script src="js/menu.js"></script>
+</body>
+</html>

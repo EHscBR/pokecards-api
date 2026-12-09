@@ -1,0 +1,13 @@
+{
+	"folders": [
+		{
+			"path": ".."
+		},
+		{
+			"path": "../../DaniloVale"
+		}
+	],
+	"settings": {
+		"liveServer.settings.multiRootWorkspaceName": "pokecards-portal"
+	}
+}

@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Equipe | PokéCards TCG</title>
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <!-- FONTS -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=K2D:wght@300;400;500;600;700;800&family=Quantico:wght@400;700&display=swap" rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/equipe.css">
+    <link rel="stylesheet" href="css/responsivo.css">
+</head>
+<body>
+      <!-- === HEADER ==== -->
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <a href="index.html">
+                    <img src="img/logo-recortada.png" alt="Pokémon">
+                </a>
+            </div>
+
+            <!-- Botão do menu (só aparece no celular) -->
+            <button class="menu-icone" id="botao-menu" aria-label="Abrir menu">
+                <i class="bi bi-list"></i>
+                <i class="bi bi-x-lg"></i>
+            </button>
+
+            <nav class="menu">
+                <ul class="menu-list">
+                    <li><a href="index.html">Início</a></li>
+                    <li><a href="pages/fogo.html">Fogo</a></li>
+                    <li><a href="pages/agua.html">Água</a></li>
+                    <li><a href="pages/terra.html">Terra</a></li>
+                    <li><a href="pages/planta.html">Planta</a></li>
+                    <li><a href="equipe.html" class="ativo">Equipe</a></li>
+                </ul>
+            </nav>
+        </div>
+        
+    </header>
+
+    
+  <!-- === EQUIPE === -->
+  <main class="equipe">
+
+    <div class="titulo-equipe">
+      <span class="selo"><i class="bi bi-people-fill"></i> Nossa equipe</span>
+      <h1>Conheça o INOVA DEV</h1>
+      <p>Conheça as pessoas que participaram da criação deste projeto.</p>
+    </div>
+
+    <div class="cards-equipe">
+
+      <!-- INTEGRANTE 1 -->
+      <article class="card-equipe fogo">
+        <div class="foto-integrante">
+          <img src="assets-criadores/img1.png" alt="Foto de Eduardo">
+        </div>
+
+        <div class="info-integrante">
+          <h2>Eduardo Henrique Santos de Carvalho</h2>
+          <p class="idade">16 anos</p>
+          <p class="funcao"><i class="bi bi-code-slash"></i> Desenvolvimento</p>
+          <p class="descricao-integrante">Responsável pelo desenvolvimento das páginas e pela estrutura do projeto.</p>
+          <a href="#" target="_blank" rel="noopener noreferrer" class="github">
+            <i class="bi bi-github"></i>
+            Ver GitHub
+          </a>
+        </div>
+      </article>
+
+      <!-- INTEGRANTE 2 -->
+      <article class="card-equipe agua">
+        <div class="foto-integrante">
+          <img src="assets-criadores/img2.jpeg" alt="Foto de Matheus">
+        </div>
+
+        <div class="info-integrante">
+          <h2>Matheus Eduardo Santos</h2>
+          <p class="idade">16 anos</p>
+          <p class="funcao"><i class="bi bi-palette"></i> Design</p>
+          <p class="descricao-integrante">Responsável pela identidade visual e pela organização do projeto.</p>
+          <a href="#" target="_blank" rel="noopener noreferrer" class="github">
+            <i class="bi bi-github"></i>
+            Ver GitHub
+          </a>
+        </div>
+      </article>
+
+      <!-- INTEGRANTE 3 -->
+      <article class="card-equipe planta">
+        <div class="foto-integrante">
+          <img src="assets-criadores/img3.jpeg" alt="Foto de Eloyse">
+        </div>
+
+        <div class="info-integrante">
+          <h2>Eloyse Bezerra da Silva</h2>
+          <p class="idade">17 anos</p>
+          <p class="funcao"><i class="bi bi-journal-text"></i> Conteúdo</p>
+          <p class="descricao-integrante">Responsável pela pesquisa e pela organização das informações do projeto.</p>
+          <a href="#" target="_blank" rel="noopener noreferrer" class="github">
+            <i class="bi bi-github"></i>
+            Ver GitHub
+          </a>
+        </div>
+      </article>
+
+      <!-- INTEGRANTE 4 -->
+      <article class="card-equipe terra">
+        <div class="foto-integrante">
+          <img src="assets-criadores/img4.jpeg" alt="Foto de Isabelle">
+        </div>
+
+        <div class="info-integrante">
+          <h2>Isabelle Moura Zampieri</h2>
+          <p class="idade">16 anos</p>
+          <p class="funcao"><i class="bi bi-stars"></i> Design e conteúdo</p>
+          <p class="descricao-integrante">Responsável pelo funcionamento do site e pelo design.</p>
+          <a href="#" target="_blank" rel="noopener noreferrer" class="github">
+            <i class="bi bi-github"></i>
+            Ver GitHub
+          </a>
+        </div>
+      </article>
+
+      <!-- INTEGRANTE 5 -->
+      <article class="card-equipe roxo">
+        <div class="foto-integrante">
+          <img src="assets-criadores/img5.jpeg" alt="Foto de Júlia">
+        </div>
+
+        <div class="info-integrante">
+          <h2>Julia Fransiozi de Oliveira</h2>
+          <p class="idade">16 anos</p>
+          <p class="funcao"><i class="bi bi-search"></i> Pesquisa</p>
+          <p class="descricao-integrante">Responsável pela coleta de informações e pelo apoio na construção do projeto.</p>
+          <a href="#" target="_blank" rel="noopener noreferrer" class="github">
+            <i class="bi bi-github"></i>
+            Ver GitHub
+          </a>
+        </div>
+      </article>
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="rodape">
+    <div class="rodape-conteudo">
+
+      <!-- Logo e descrição -->
+      <div class="rodape-marca">
+        <img src="img/logo-recortada.png" alt="Pokémon" class="logo-footer">
+        <p>
+          Explore o universo Pokémon, conheça diferentes personagens
+          e descubra novas cartas em cada categoria.
+        </p>
+      </div>
+
+      <!-- Coluna Explorar -->
+      <div class="rodape-coluna">
+        <h3>Explorar</h3>
+        <ul>
+          <li><a href="index.html">Início</a></li>
+          <li><a href="pages/fogo.html">Pokémon de Fogo</a></li>
+          <li><a href="pages/agua.html">Pokémon de Água</a></li>
+          <li><a href="pages/planta.html">Pokémon de Planta</a></li>
+          <li><a href="pages/terra.html">Pokémon de Terra</a></li>
+        </ul>
+      </div>
+
+      <!-- Coluna Projeto -->
+      <div class="rodape-coluna">
+        <h3>Projeto</h3>
+        <ul>
+          <li><a href="index.html#sobre">Sobre o projeto</a></li>
+          <li><a href="index.html#tecnologias">Tecnologias utilizadas</a></li>
+          <li><a href="equipe.html">Nossa equipe</a></li>
+          <li><a href="https://pokeapi.co" target="_blank" rel="noopener noreferrer">PokéAPI</a></li>
+        </ul>
+      </div>
+
+    </div>
+
+    <!-- Direitos -->
+    <div class="rodape-final">
+      <p>© 2026 PokéCards TCG. Todos os direitos reservados.</p>
+      <p>Projeto desenvolvido por INOVA DEV.</p>
+    </div>
+  </footer>
+
+  <script src="js/menu.js"></script>
+
+  <script src="js/menu.js"></script>
+</body>
+</html>

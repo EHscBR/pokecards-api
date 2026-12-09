@@ -1,0 +1,432 @@
+/* =========================================================
+   CARDS.CSS — páginas de tipo (Fogo, Água, Planta, Terra)
+   ========================================================= */
+
+
+/* === CORES DE CADA PÁGINA ===
+   --cor       → cor principal (a mesma dos cards da página inicial)
+   --cor-forte → versão mais escura, para detalhes
+   --cor-clara → versão bem clarinha, para fundos               */
+.pagina-fogo   { --cor: #f3b9a3; --cor-forte: #e0603a; --cor-clara: #fdf0ea; }
+.pagina-agua   { --cor: #7fc8e2; --cor-forte: #2f8fc4; --cor-clara: #eaf6fb; }
+.pagina-planta { --cor: #9dd3aa; --cor-forte: #3f9a5a; --cor-clara: #edf7f0; }
+.pagina-terra  { --cor: #d8b76c; --cor-forte: #a3772a; --cor-clara: #f9f2e2; }
+
+
+/* === CORREÇÃO DO FOOTER SUBINDO ===
+   O header é "fixed" (flutua por cima da página), então ele não ocupa espaço.
+   Quando a página tem pouco conteúdo, o footer sobe para o meio da tela.
+   Solução: o body vira uma coluna com altura mínima da tela toda,
+   e o <main> cresce para empurrar o footer até o final.            */
+.pagina-tipo {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.pagina-tipo main {
+    flex: 1;
+    padding-top: 100px; /* altura do header fixo */
+}
+
+/* Link da página atual marcado no menu */
+.menu-list a.ativo::after {
+    width: 100%;
+}
+
+
+/* =========================================================
+   BANNER DO TIPO
+   ========================================================= */
+.banner-tipo {
+    background:
+        radial-gradient(circle at 80% 40%, rgba(255, 255, 255, 0.55), transparent 45%),
+        var(--cor);
+    padding: 60px 24px 90px;
+    /* corte inclinado embaixo, igual à seção da PokéAPI */
+    clip-path: polygon(0 0, 100% 0, 100% 88%, 0 100%);
+}
+
+.banner-conteudo {
+    max-width: 1150px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    align-items: center;
+    gap: 40px;
+}
+
+/* Etiqueta amarela (igual à da página Equipe) */
+.selo {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 16px;
+    padding: 6px 18px;
+
+    font-family: "Quantico", sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #222b4c;
+
+    background: #ffe783;
+    border: 1px solid #222b4c;
+    border-radius: 50px;
+    box-shadow: 2px 2px 0 #222b4c;
+}
+
+/* Título no estilo do logo Pokémon */
+.banner-texto h1 {
+    font-family: "Quantico", sans-serif;
+    font-size: 56px;
+    line-height: 1.05;
+    color: #ffcb05;
+    -webkit-text-stroke: 2px #2a4b9b;
+    text-shadow: 4px 4px 0 #2a4b9b;
+    margin-bottom: 18px;
+}
+
+.banner-texto p {
+    font-size: 18px;
+    line-height: 1.6;
+    color: #222;
+    max-width: 560px;
+    margin-bottom: 22px;
+}
+
+/* Forte contra / Fraco contra */
+.vantagens {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.vantagens li {
+    padding: 10px 16px;
+    font-size: 16px;
+    background: rgba(255, 255, 255, 0.7);
+    border-radius: 12px;
+    max-width: 560px;
+}
+
+.vantagens i {
+    font-size: 18px;
+    margin-right: 6px;
+    vertical-align: -2px;
+    color: var(--cor-forte);
+}
+
+.vantagens li:last-child i {
+    color: #8a8a8a;
+}
+
+/* Imagem do Pokémon no banner */
+.banner-imagem {
+    display: flex;
+    justify-content: center;
+}
+
+.banner-imagem img {
+    width: 100%;
+    max-width: 380px;
+    max-height: 360px;
+    object-fit: contain;
+    filter: drop-shadow(6px 10px 0 rgba(34, 43, 76, 0.18));
+    animation: flutuar 4s ease-in-out infinite;
+}
+
+/* Pokémon "flutuando" devagar */
+@keyframes flutuar {
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(-12px); }
+}
+
+
+/* =========================================================
+   SEÇÃO DAS CARTAS
+   ========================================================= */
+.secao-cartas {
+    max-width: 1150px;
+    margin: 0 auto;
+    padding: 30px 24px 100px;
+    text-align: center;
+}
+
+.titulo-cartas {
+    font-family: "Quantico", sans-serif;
+    font-size: 36px;
+    color: #222b4c;
+    margin-bottom: 8px;
+}
+
+.subtitulo-cartas {
+    font-size: 16px;
+    color: #666;
+    margin-bottom: 50px;
+}
+
+/* 3 cartas por linha no computador */
+.grid-cartas {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 36px;
+    text-align: left;
+}
+
+
+/* =========================================================
+   CARTA POKÉMON
+   ========================================================= */
+.carta {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 14px;
+
+    /* borda amarela das cartas Pokémon */
+    border: 10px solid #f7d04a;
+    border-radius: 18px;
+    background: linear-gradient(160deg, var(--cor-clara), var(--cor));
+    box-shadow: 6px 6px 0 #222b4c;
+
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    animation: aparecer 0.5s ease both;
+}
+
+.carta:hover {
+    transform: translateY(-8px) rotate(-1deg);
+    box-shadow: 9px 12px 0 #222b4c;
+}
+
+/* Cartas aparecem uma depois da outra */
+.carta:nth-child(2) { animation-delay: 0.08s; }
+.carta:nth-child(3) { animation-delay: 0.16s; }
+.carta:nth-child(4) { animation-delay: 0.24s; }
+.carta:nth-child(5) { animation-delay: 0.32s; }
+.carta:nth-child(6) { animation-delay: 0.40s; }
+
+@keyframes aparecer {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Nome + HP */
+.carta-topo {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 10px;
+}
+
+.carta-nome {
+    font-family: "Quantico", sans-serif;
+    font-size: 20px;
+    color: #222b4c;
+    word-break: break-word;
+}
+
+.carta-hp {
+    font-family: "Quantico", sans-serif;
+    font-size: 24px;
+    font-weight: 700;
+    color: #d62828;
+    white-space: nowrap;
+}
+
+.carta-hp span {
+    font-size: 13px;
+}
+
+/* Mantém o valor do HP maior que a sigla. */
+.carta-hp .valor-hp {
+    font-size: 24px;
+}
+
+/* Janela da imagem */
+.carta-imagem {
+    height: 200px;              /* todas as janelas do mesmo tamanho */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px;
+
+    background: radial-gradient(circle, #ffffff 35%, var(--cor-clara) 100%);
+    border: 4px solid #c9a227;
+    border-radius: 6px;
+    box-shadow: inset 0 0 12px rgba(0, 0, 0, 0.12);
+}
+
+.carta-imagem img {
+    max-width: 100%;
+    max-height: 100%;           /* a imagem nunca passa do tamanho da janela */
+    object-fit: contain;
+    filter: drop-shadow(3px 5px 4px rgba(0, 0, 0, 0.25));
+}
+
+/* Faixa com número, altura e peso */
+.carta-faixa {
+    padding: 5px 8px;
+    font-size: 13px;
+    font-style: italic;
+    text-align: center;
+    color: #333;
+    background: rgba(255, 255, 255, 0.65);
+    border-top: 2px solid #c9a227;
+    border-bottom: 2px solid #c9a227;
+}
+
+/* Etiquetas dos tipos */
+.carta-tipos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.tipo {
+    padding: 4px 12px;
+    font-family: "Quantico", sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    color: #fff;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+    border-radius: 50px;
+    background: #a8a878;
+}
+
+/* Cores de cada tipo */
+.tipo-fire     { background: #f08030; }
+.tipo-water    { background: #6890f0; }
+.tipo-grass    { background: #78c850; }
+.tipo-ground   { background: #c9a54a; }
+.tipo-poison   { background: #a040a0; }
+.tipo-flying   { background: #a890f0; }
+.tipo-bug      { background: #a8b820; }
+.tipo-rock     { background: #b8a038; }
+.tipo-electric { background: #e0b800; }
+.tipo-ice      { background: #74c6c6; }
+.tipo-fighting { background: #c03028; }
+.tipo-psychic  { background: #f85888; }
+.tipo-ghost    { background: #705898; }
+.tipo-dragon   { background: #7038f8; }
+.tipo-dark     { background: #705848; }
+.tipo-steel    { background: #9a9ab8; }
+.tipo-fairy    { background: #e889a3; }
+
+/* Ataque e defesa */
+.carta-status {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.carta-status li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 7px 12px;
+    background: rgba(255, 255, 255, 0.7);
+    border-radius: 8px;
+}
+
+.status-nome {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.status-nome i {
+    color: var(--cor-forte);
+}
+
+.status-valor {
+    font-family: "Quantico", sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: #222b4c;
+}
+
+/* Rodapé da carta */
+.carta-rodape {
+    margin-top: auto;
+    font-size: 11px;
+    font-weight: 600;
+    text-align: right;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: rgba(34, 43, 76, 0.7);
+}
+
+
+/* =========================================================
+   MENSAGENS: CARREGANDO E ERRO
+   ========================================================= */
+.mensagem {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    padding: 40px 20px;
+    font-size: 18px;
+    color: #444;
+}
+
+.mensagem.escondida {
+    display: none;
+}
+
+.mensagem.erro i {
+    font-size: 44px;
+    color: #d62828;
+}
+
+/* Pokébola girando */
+.pokebola-girando {
+    position: relative;
+    width: 56px;
+    height: 56px;
+    border: 4px solid #222b4c;
+    border-radius: 50%;
+    background: linear-gradient(#e3350d 0 46%, #222b4c 46% 54%, #fff 54% 100%);
+    animation: girar 1s linear infinite;
+}
+
+/* Botão do meio da Pokébola */
+.pokebola-girando::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 14px;
+    height: 14px;
+    transform: translate(-50%, -50%);
+    background: #fff;
+    border: 4px solid #222b4c;
+    border-radius: 50%;
+}
+
+@keyframes girar {
+    to { transform: rotate(360deg); }
+}
+
+/* Botão "Tentar de novo" */
+.botao-tentar {
+    font-family: "Quantico", sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: #222b4c;
+    padding: 10px 30px;
+    background: #ffe783;
+    border: 1px solid #222b4c;
+    border-radius: 50px;
+    box-shadow: 3px 3px 0 #222b4c;
+    cursor: pointer;
+}
+
+.botao-tentar:hover {
+    background: #222b4c;
+    color: #ffe783;
+}

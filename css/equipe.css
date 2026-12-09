@@ -1,0 +1,191 @@
+/* =========================================================
+   PÁGINA EQUIPE
+   Mesmas cores e fontes do resto do site:
+   amarelo #ffe783 · azul-escuro #222b4c · fontes K2D e Quantico
+   ========================================================= */
+
+/* Link "Equipe" marcado no menu */
+.menu-list a.ativo::after {
+    width: 100%;
+}
+
+
+/* === SEÇÃO === */
+.equipe {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 160px 24px 100px; /* 100px do header fixo + respiro */
+}
+
+
+/* === TÍTULO === */
+.titulo-equipe {
+    text-align: center;
+    margin-bottom: 70px;
+}
+
+/* Etiqueta amarela em cima do título */
+.selo {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 18px;
+    padding: 6px 18px;
+
+    font-family: "Quantico", sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #222b4c;
+
+    background: #ffe783;
+    border: 1px solid #222b4c;
+    border-radius: 50px;
+    box-shadow: 2px 2px 0 #222b4c;
+}
+
+/* Título no estilo do logo Pokémon: amarelo com contorno azul */
+.titulo-equipe h1 {
+    font-family: "Quantico", sans-serif;
+    font-size: 54px;
+    font-weight: 700;
+    line-height: 1.1;
+    color: #ffcb05;
+    -webkit-text-stroke: 2px #2a4b9b;
+    text-shadow: 4px 4px 0 #2a4b9b;
+    margin-bottom: 16px;
+}
+
+.titulo-equipe p {
+    font-size: 18px;
+    color: #444;
+}
+
+
+/* === CARDS (3 por linha no computador) === */
+/* Flexbox com "wrap" deixa os cards da última linha centralizados */
+.cards-equipe {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 40px;
+}
+
+
+/* === CARD: parece uma carta colecionável === */
+.card-equipe {
+    display: flex;
+    flex-direction: column;
+
+    background: #fff;
+    border: 12px solid;           /* a cor vem das classes abaixo */
+    border-radius: 22px;
+    overflow: hidden;
+
+    box-shadow: 6px 6px 0 #222b4c;
+    width: calc((100% - 80px) / 3);   /* 3 cards dividindo o espaço (80px = 2 espaços de 40px) */
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Cores de cada carta (as mesmas das categorias) */
+.card-equipe.fogo   { border-color: #f3b9a3; }
+.card-equipe.agua   { border-color: #7fc8e2; }
+.card-equipe.planta { border-color: #9dd3aa; }
+.card-equipe.terra  { border-color: #d8b76c; }
+.card-equipe.roxo   { border-color: #d9b1d0; }
+
+/* Efeito ao passar o mouse */
+.card-equipe:hover {
+    transform: translateY(-6px);
+    box-shadow: 8px 10px 0 #222b4c;
+}
+
+
+/* === FOTO === */
+.foto-integrante {
+    background: #f5f5f5;
+}
+
+.foto-integrante img {
+    width: 100%;
+    aspect-ratio: 1 / 1;          /* todas as fotos quadradas, do mesmo tamanho */
+    object-fit: cover;            /* corta a foto sem deixar ela esticada */
+    display: block;
+}
+
+
+/* === INFORMAÇÕES === */
+.info-integrante {
+    flex: 1;                      /* deixa todos os cards da mesma altura */
+    display: flex;
+    flex-direction: column;
+    padding: 24px;
+}
+
+.info-integrante h2 {
+    font-family: "Quantico", sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1.25;
+    color: #222b4c;
+    margin-bottom: 6px;
+}
+
+/* Idade */
+.idade {
+    font-size: 15px;
+    color: #666;
+    margin-bottom: 14px;
+}
+
+/* Função (etiqueta amarela) */
+.funcao {
+    align-self: flex-start;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 16px;
+    padding: 6px 14px;
+
+    font-family: "Quantico", sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    color: #222b4c;
+
+    background: #ffe783;
+    border: 1px solid #222b4c;
+    border-radius: 50px;
+}
+
+/* Descrição */
+.descricao-integrante {
+    font-size: 16px;
+    line-height: 1.5;
+    color: #333;
+    margin-bottom: 20px;
+}
+
+/* Botão do GitHub (fica sempre no fim do card) */
+.github {
+    margin-top: auto;
+    align-self: flex-start;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 20px;
+
+    font-family: "Quantico", sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    color: #fff;
+
+    background: #222b4c;
+    border-radius: 50px;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.github:hover {
+    background: #ffe783;
+    color: #222b4c;
+}

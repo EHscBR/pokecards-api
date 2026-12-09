@@ -1,0 +1,586 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: "K2D", sans-serif;
+    color: #222;
+    background: #fff;
+}
+
+img {
+    max-width: 100%;
+}
+
+/* Compensa o header fixo ao clicar nos links do menu */
+section {
+    scroll-margin-top: 100px;
+}
+
+
+/* === HEADER === */
+.header {
+    position: fixed;
+    top: 0;
+    background-color: #ffffff;
+    padding: 0 50px;
+    width: 100%;
+    height: 100px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.15);
+    z-index: 1000;
+}
+
+.container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 100%;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+}
+
+.logo img {
+    height: 70px;
+    width: auto;
+    display: block;
+}
+
+.menu-list {
+    display: flex;
+    gap: 28px;
+}
+
+.menu-list a {
+    font-family: "Quantico", sans-serif;
+    font-weight: 700;
+    position: relative;
+    padding: 6px 0;
+    transition: color 0.2s ease;
+}
+
+/* Linha amarela embaixo do link ao passar o mouse */
+.menu-list a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 0;
+    height: 3px;
+    border-radius: 3px;
+    background: #f5c518;
+    transition: width 0.25s ease;
+}
+
+.menu-list a:hover::after {
+    width: 100%;
+}
+
+/* Botão do menu (só aparece no celular, ver responsivo.css) */
+.menu-icone {
+    display: none;
+}
+
+li {
+    list-style: none;
+}
+
+a {
+    text-decoration: none;
+    font-size: 18px;
+    color: #000;
+}
+
+/* === HERO === */
+.hero {
+    background-image: url('../img/hero.png');
+    background-size: cover;
+    background-position: center;
+
+    width: 100%;
+    min-height: 650px;
+    margin-top: 100px; /* altura do header fixo */
+    display: flex;
+    justify-content: flex-start;
+}
+
+.hero-text {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    text-align: left;
+    color: #000;
+    margin-top: 110px;
+    padding: 0 200px;
+    max-width: 900px;
+}
+
+.hero-title {
+    font-family: "Quantico", sans-serif;
+    font-size: 60px;
+    margin-bottom: 20px;
+}
+
+.hero-description {
+    font-family: "K2D", sans-serif;
+    font-size: 20px;
+    line-height: 1.5;
+    margin-bottom: 30px;  
+}
+
+.hero-button {
+    font-family: "Quantico", sans-serif;
+    font-size: 18px;
+    background-color:  #ffe783;
+    color: #222b4c;
+
+    border: 1px solid #222b4c;
+    border-radius: 50px;
+    box-shadow: 3px 3px 0 #222b4c;
+
+    padding: 12px 45px;
+    cursor: pointer;
+    align-self: flex-start; /* não estica o botão na largura toda */
+    transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.hero-button:hover {
+    transform: translateY(-2px);
+    background-color: #222b4c;
+    color: #ffe783;
+}
+
+/* === SOBRE === */
+.sobre {
+    padding: 100px 50px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+}
+
+.title-img {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.title-img img {
+    width: 700px;
+    max-width: 100%;
+    height: auto;
+    margin-right: 10px;
+}
+
+.information {
+    font-family: "K2D", sans-serif;
+    font-size: 18px;
+    line-height: 1.6;
+    width: 80%;
+    max-width: 1000px;
+    padding: 20px 0;
+    text-align: center;
+
+}
+
+/* === TECNOLOGIAS === */
+.tecnologias {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    padding: 50px;
+    gap: 50px;
+}
+
+.titulo-tecnologia {
+    width: 40%;
+    position: sticky;
+    top: 100px;
+    align-self: flex-start;
+    display: flex;
+    justify-content: center;
+    margin-left: 50px;
+}
+
+.titulo-tecnologia img {
+    width: 100%;
+    max-width: 600px;
+    height: auto;
+}
+
+.container-tecnologias {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 80px;
+    width: 70%;
+}
+
+.card-tecnologia {
+    width: 100%;
+    max-width: 300px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+}
+
+.card-tecnologia img {
+    display: block;
+    width: 350px;
+    max-width: 70%;  
+    height: auto;
+    margin-bottom: -45px;
+    z-index: 5;
+
+}
+
+.card-tecnologia .descricao {
+    width: 100%;
+    min-height: 140px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 15px solid;
+    padding: 55px 20px 20px;
+    border-radius: 22px;
+    background: #ffff;
+    text-align: center; 
+}
+
+.card-tecnologia .descricao p {
+    font-family: "K2D", sans-serif;
+    font-size: 18px;
+    line-height: 1.5;
+}
+
+.card-tecnologia.html .descricao {
+    border-color: #F16426;
+}
+
+.card-tecnologia.css .descricao {
+    border-color: #2965F1;
+}
+
+.card-tecnologia.js .descricao {
+    border-color: #FEDF24;
+}
+
+/* === POKÉAPI === */
+.poke-api {
+    width: 100%;
+    min-height: 550px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    padding: 50px 5%;
+    overflow: hidden;
+    background: white;
+}
+
+.fundo-roxo {
+    position: absolute;
+    inset: 0;
+
+    background: #d9b1d0;
+
+    clip-path: polygon(
+    0 18%,       /* Canto superior esquerdo */
+    100% 0,      /* Canto superior direito */
+    100% 100%,   /* Canto inferior direito */
+    0 82%        /* Canto inferior esquerdo */
+);
+
+    z-index: 1;
+}
+
+.imagem-pokemon {
+    width: 40%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    z-index: 2;
+}
+
+.imagem-pokemon img {
+   width: 100%;
+    max-width: 420px;
+    height: auto;
+    object-fit: contain;
+    transform: translateY(15px);
+}
+
+
+.escritas-poke-api {
+    width: 60%;
+    position: relative;
+    z-index: 2;
+    padding: 20px;
+}
+
+.escritas-poke-api h2 {
+     font-family: "Quantico", sans-serif;
+    font-size: 32px;
+    font-weight: 800;
+    color: #000000;
+    margin-bottom: 15px;
+}
+
+.escritas-poke-api p {
+    font-family: "K2D", sans-serif;
+    font-size: 17px;
+    line-height: 1.5;
+    color: #000000;
+    margin-bottom: 12px;
+}
+
+
+.link-pokeapi {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 15px;
+    padding: 10px 26px;
+
+    /* antes era branco sobre lilás e ficava difícil de ler */
+    color: #222b4c;
+    background: #ffe783;
+    border: 1px solid #222b4c;
+    border-radius: 50px;
+    box-shadow: 3px 3px 0 #222b4c;
+    text-decoration: none;
+
+    font-family: "Quantico", sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+
+    transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.link-pokeapi i {
+    font-size: 18px;
+}
+
+.link-pokeapi:hover {
+    background: #222b4c;
+    color: #ffe783;
+    transform: translateY(-2px);
+}
+
+
+/* === CATEGORIAS POKÉMON === */
+.categorias {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 40px 20px 80px;
+}
+
+/* ===== Topo ===== */
+.topo {
+  text-align: center;
+  margin-bottom: 70px;
+}
+
+.titulo {
+  display: block;
+  max-width: 640px;
+  width: 100%;
+  margin: 0 auto 18px;
+}
+
+.descricao-categoria {
+  max-width: 480px;
+  margin: 0 auto;
+  font-size: 1.05rem;
+  line-height: 1.5;
+  text-align: center;
+}
+
+/* ===== Grid ===== */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  column-gap: 60px;
+  row-gap: 110px;
+}
+
+/* ===== Card ===== */
+.card {
+  position: relative;
+  min-height: 190px;
+  border-radius: 22px;
+  display: flex;
+}
+
+.agua   { background: #7fc8e2; }
+.fogo   { background: #f3b9a3; }
+.planta { background: #9dd3aa; }
+.terra  { background: #d8b76c; }
+
+/* Imagem do Pokémon */
+.pokemon {
+  position: absolute;
+  bottom: 0;
+  height: 125%;
+  width: auto;
+  object-fit: contain;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.esquerda .pokemon { left: -40px; }
+.direita  .pokemon { right: -30px; }
+
+/* Ajustes de tamanho individuais */
+.planta .pokemon {
+  height: 120%;
+  left: -60px;
+}
+
+.fogo .pokemon {
+  height: 180%;
+  right: -130px;
+  transform: scale(1.3);
+  transform-origin: bottom right;
+}
+
+/* Texto */
+.texto {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 24px 24px 18px;
+  width: 58%;
+}
+
+.esquerda .texto { margin-left: auto; }
+.direita  .texto { margin-right: auto; }
+
+.texto h2 {
+  font-family: "Quantico", sans-serif;
+  font-size: 1.7rem;
+  font-weight: 800;
+  margin-bottom: 8px;
+}
+
+.texto p {
+  font-size: 1rem;
+  line-height: 1.4;
+  margin-bottom: 18px;
+}
+
+/* Botão */
+.botao {
+  margin-top: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #fff;
+  font-size: 0.95rem;
+  font-weight: 700;
+  text-decoration: none;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25); /* melhora a leitura do branco */
+  transition: transform 0.2s ease;
+}
+
+.botao i {
+  font-size: 1.7rem;
+  line-height: 1;
+}
+
+.botao:hover {
+  transform: translateX(4px);
+}
+
+/* ===== Footer ===== */
+.rodape {
+  background: #fde68a;
+  color: #222;
+  padding: 30px 20px 18px;
+}
+
+.rodape-conteudo {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr;
+  gap: 50px;
+  align-items: start;
+}
+
+/* Logo + descrição */
+.rodape-marca {
+  text-align: center;
+}
+
+.logo-footer {
+  display: block;
+  width: 240px;
+  max-width: 100%;
+  margin: 0 auto 14px;
+}
+
+.rodape-marca p {
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+
+/* Colunas de links */
+.rodape-coluna {
+  padding-top: 6px;
+}
+
+.rodape-coluna h3 {
+  font-family: "Quantico", sans-serif;
+  font-size: 1rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 16px;
+}
+
+.rodape-coluna ul {
+  list-style: none;
+}
+
+.rodape-coluna li {
+  margin-bottom: 9px;
+  font-size: 0.85rem;
+}
+
+.rodape-coluna li::before {
+  content: "• ";
+}
+
+.rodape-coluna a {
+  font-size: 1rem;
+  color: #222;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.rodape-coluna a:hover {
+  color: #2a6fdb;
+}
+
+/* Linha e direitos */
+.rodape-final {
+  max-width: 1100px;
+  margin: 26px auto 0;
+  padding-top: 12px;
+  border-top: 1px solid #9c8a4a;
+  text-align: center;
+  font-size: 0.85rem;
+  line-height: 1.5;
+}

@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pokémon de Fogo | PokéCards TCG</title>
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <!-- FONTS -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=K2D:wght@300;400;500;600;700;800&family=Quantico:wght@400;700&display=swap" rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="../css/global.css">
+    <link rel="stylesheet" href="../css/cards.css">
+    <link rel="stylesheet" href="../css/responsivo.css">
+</head>
+
+<!-- data-tipo = tipo em inglês que o api.js vai buscar -->
+<body class="pagina-tipo pagina-fogo" data-tipo="fire">
+      <!-- === HEADER ==== -->
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <a href="../index.html">
+                    <img src="../img/logo-recortada.png" alt="Pokémon">
+                </a>
+            </div>
+
+            <!-- Botão do menu (só aparece no celular) -->
+            <button class="menu-icone" id="botao-menu" aria-label="Abrir menu">
+                <i class="bi bi-list"></i>
+                <i class="bi bi-x-lg"></i>
+            </button>
+
+            <nav class="menu">
+                <ul class="menu-list">
+                    <li><a href="../index.html">Início</a></li>
+                    <li><a href="fogo.html" class="ativo">Fogo</a></li>
+                    <li><a href="agua.html">Água</a></li>
+                    <li><a href="terra.html">Terra</a></li>
+                    <li><a href="planta.html">Planta</a></li>
+                    <li><a href="../equipe.html">Equipe</a></li>
+                </ul>
+            </nav>
+        </div>
+        
+    </header>
+
+  <main>
+
+    <!-- === BANNER DO TIPO === -->
+    <section class="banner-tipo">
+      <div class="banner-conteudo">
+
+        <div class="banner-texto">
+          <span class="selo"><i class="bi bi-fire"></i> Tipo Fogo</span>
+          <h1>Pokémon de Fogo</h1>
+          <p>Os Pokémon do tipo Fogo são conhecidos pela força, pela coragem e pela energia. Muitos têm chamas no corpo, que ficam mais fortes quando eles estão animados ou prontos para batalhar.</p>
+
+          <ul class="vantagens">
+            <li><i class="bi bi-arrow-up-circle-fill"></i> <strong>Forte contra:</strong> Planta, Gelo, Inseto e Aço</li>
+            <li><i class="bi bi-arrow-down-circle-fill"></i> <strong>Fraco contra:</strong> Água, Terra e Pedra</li>
+          </ul>
+        </div>
+
+        <div class="banner-imagem">
+          <img src="../img/charmander-recortado.png" alt="Charmander">
+        </div>
+
+      </div>
+    </section>
+
+    <!-- === CARTAS (criadas pelo api.js) === -->
+    <section class="secao-cartas">
+      <h2 class="titulo-cartas">Cartas de Fogo</h2>
+      <p class="subtitulo-cartas">Dados carregados em tempo real da PokéAPI.</p>
+
+      <!-- Mensagem de carregando / erro -->
+      <div id="mensagem" class="mensagem"></div>
+
+      <!-- As cartas aparecem aqui -->
+      <div id="cartas" class="grid-cartas"></div>
+
+      <!-- Modelo da carta: o JavaScript apenas preenche estas partes. -->
+      <template id="modelo-carta">
+        <article class="carta">
+          <div class="carta-topo">
+            <h3 class="carta-nome"></h3>
+            <p class="carta-hp"><span>HP</span> <span class="valor-hp"></span></p>
+          </div>
+
+          <div class="carta-imagem">
+            <img src="" alt="" loading="lazy">
+          </div>
+
+          <p class="carta-faixa"></p>
+          <div class="carta-tipos"></div>
+
+          <ul class="carta-status">
+            <li>
+              <span class="status-nome"><i class="bi bi-lightning-charge-fill"></i> Ataque</span>
+              <span class="status-valor valor-ataque"></span>
+            </li>
+            <li>
+              <span class="status-nome"><i class="bi bi-shield-fill"></i> Defesa</span>
+              <span class="status-valor valor-defesa"></span>
+            </li>
+          </ul>
+
+          <p class="carta-rodape"></p>
+        </article>
+      </template>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="rodape">
+    <div class="rodape-conteudo">
+
+      <!-- Logo e descrição -->
+      <div class="rodape-marca">
+        <img src="../img/logo-recortada.png" alt="Pokémon" class="logo-footer">
+        <p>
+          Explore o universo Pokémon, conheça diferentes personagens
+          e descubra novas cartas em cada categoria.
+        </p>
+      </div>
+
+      <!-- Coluna Explorar -->
+      <div class="rodape-coluna">
+        <h3>Explorar</h3>
+        <ul>
+          <li><a href="../index.html">Início</a></li>
+          <li><a href="fogo.html">Pokémon de Fogo</a></li>
+          <li><a href="agua.html">Pokémon de Água</a></li>
+          <li><a href="planta.html">Pokémon de Planta</a></li>
+          <li><a href="terra.html">Pokémon de Terra</a></li>
+        </ul>
+      </div>
+
+      <!-- Coluna Projeto -->
+      <div class="rodape-coluna">
+        <h3>Projeto</h3>
+        <ul>
+          <li><a href="../index.html#sobre">Sobre o projeto</a></li>
+          <li><a href="../index.html#tecnologias">Tecnologias utilizadas</a></li>
+          <li><a href="../equipe.html">Nossa equipe</a></li>
+          <li><a href="https://pokeapi.co" target="_blank" rel="noopener noreferrer">PokéAPI</a></li>
+        </ul>
+      </div>
+
+    </div>
+
+    <!-- Direitos -->
+    <div class="rodape-final">
+      <p>© 2026 PokéCards TCG. Todos os direitos reservados.</p>
+      <p>Projeto desenvolvido por INOVA DEV.</p>
+    </div>
+  </footer>
+
+  <script src="../js/menu.js"></script>
+  <script src="../js/api.js"></script>
+</body>
+</html>
