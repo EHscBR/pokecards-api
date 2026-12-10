@@ -18,10 +18,10 @@ img {
     max-width: 100%;
 }
 
-/* Compensa o header fixo ao clicar nos links do menu */
+/* Compensa o header fixo ao clicar nos links do menu
 section {
     scroll-margin-top: 100px;
-}
+} */
 
 
 /* === HEADER === */
@@ -68,7 +68,7 @@ section {
 }
 
 /* Linha amarela embaixo do link ao passar o mouse */
-.menu-list a::after {
+/* .menu-list a::after {
     content: "";
     position: absolute;
     left: 0;
@@ -82,7 +82,7 @@ section {
 
 .menu-list a:hover::after {
     width: 100%;
-}
+} */
 
 /* Botão do menu (só aparece no celular, ver responsivo.css) */
 .menu-icone {

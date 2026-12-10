@@ -1,671 +1,769 @@
-/* =========================================================
-   RESPONSIVO
-   Notebook  → até 1200px
-   Tablet    → até 992px e até 768px
-   Celular   → até 480px
-   ========================================================= */
-
-
-/* =========================================================
-   NOTEBOOK (até 1200px)
-   ========================================================= */
+/* ==========================================
+   NOTEBOOK (telas de até 1200px de largura)
+   O @media é como uma regra: 'SÓ use o que está aqui dentro se a tela for pequena assim'.
+   Se a tela for maior, o computador ignora tudo isso.
+   ========================================== */
 @media (max-width: 1200px) {
 
-    /* Hero */
+    /* A caixa do texto da primeira tela. Dá um espacinho nos lados. */
     .hero-text {
-        padding: 0 8%;
+        padding: 0 8%;  /* espaço por DENTRO da caixa */
     }
 
+    /* O título grande da primeira tela. Fica um pouco menor. */
     .hero-title {
-        font-size: 52px;
+        font-size: 52px;  /* tamanho da letra */
     }
 
-    /* Tecnologias */
+    /* A imagem do título 'Tecnologias'. Tira o empurrãozinho da esquerda. */
     .titulo-tecnologia {
-        margin-left: 0;
+        margin-left: 0;  /* espaço por fora, na esquerda */
     }
 
-    /* Categorias: o Charmander saía muito para fora */
+    /* O Charmander do card de fogo. Puxamos ele pra dentro, senão ele sai da tela. */
     .fogo .pokemon {
-        right: -70px;
+        right: -70px;  /* distância da direita */
     }
 }
 
-
-/* =========================================================
-   TABLET GRANDE (até 992px)
-   ========================================================= */
+/* ==========================================
+   TABLET GRANDE (telas de até 992px)
+   Aqui o menu vira o botão de 3 tracinhos e os cards ficam um embaixo do outro.
+   ========================================== */
 @media (max-width: 992px) {
 
-    /* Evita barra de rolagem lateral causada pelos Pokémon que saem dos cards */
-
-    /* ---------- Header + menu hambúrguer ---------- */
+    /* A barra de cima (com a logo). Fica mais baixinha. */
     .header {
-        padding: 0 24px;
-        height: 80px;
+        padding: 0 24px;  /* espaço por DENTRO da caixa */
+        height: 80px;  /* altura */
     }
 
+    /* A logo fica menorzinha. */
     .logo img {
-        height: 56px;
+        height: 56px;  /* altura */
     }
 
+    /* O botão do menu (os 3 tracinhos). Ele só aparece aqui, em telas pequenas. */
     .menu-icone {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        width: 46px;
-        height: 46px;
-        border: 1px solid #222b4c;
-        border-radius: 12px;
-        background: #ffe783;
-        box-shadow: 2px 2px 0 #222b4c;
-        cursor: pointer;
-        font-size: 26px;
-        color: #222b4c;
+        display: flex;  /* põe os itens lado a lado */
+        align-items: center;  /* centraliza na vertical */
+        justify-content: center;  /* centraliza na horizontal */
+        width: 46px;  /* largura */
+        height: 46px;  /* altura */
+        border: 1px solid #222b4c;  /* borda (a linha em volta) */
+        border-radius: 12px;  /* deixa os cantos redondos */
+        background: #ffe783;  /* cor de fundo */
+        box-shadow: 2px 2px 0 #222b4c;  /* sombra */
+        cursor: pointer;  /* o mouse vira uma mãozinha */
+        font-size: 26px;  /* tamanho da letra */
+        color: #222b4c;  /* cor da letra */
     }
 
+    /* O 'X' que fecha o menu. Começa escondido. */
     .menu-icone .bi-x-lg {
-        display: none;
-        font-size: 20px;
+        display: none;  /* esconde */
+        font-size: 20px;  /* tamanho da letra */
     }
 
-    /* Menu escondido que abre embaixo do header */
+    /* A lista de links (Início, Fogo, Água...). Começa escondida (altura 0) e desce quando abrimos. */
     .menu {
-        position: absolute;
-        top: 80px;
-        left: 0;
-        width: 100%;
-        background: #fff;
-        box-shadow: 0 8px 16px rgba(0, 0, 0, 0.12);
-        max-height: 0;
-        overflow: hidden;
-        transition: max-height 0.3s ease;
+        position: absolute;  /* posição solta, escolhida por top/left/right */
+        top: 80px;  /* distância do topo */
+        left: 0;  /* distância da esquerda */
+        width: 100%;  /* largura */
+        background: #fff;  /* cor de fundo */
+        box-shadow: 0 8px 16px rgba(0, 0, 0, 0.12);  /* sombra */
+        max-height: 0;  /* altura máxima (0 = escondido) */
+        overflow: hidden;  /* o que passar da caixa fica escondido */
+        transition: max-height 0.3s ease;  /* faz a mudança acontecer devagarinho */
     }
 
+    /* A lista de links fica um em cima do outro. */
     .menu-list {
-        flex-direction: column;
-        gap: 0;
-        padding: 8px 24px 16px;
+        flex-direction: column;  /* um embaixo do outro */
+        gap: 0;  /* espaço entre os itens */
+        padding: 8px 24px 16px;  /* espaço por DENTRO da caixa */
     }
 
+    /* Cada link ganha uma linhazinha embaixo para separar. */
     .menu-list li {
-        border-bottom: 1px solid #eee;
+        border-bottom: 1px solid #eee;  /* linha embaixo */
     }
 
+    /* O último link não precisa da linhazinha. */
     .menu-list li:last-child {
-        border-bottom: none;
+        border-bottom: none;  /* linha embaixo */
     }
 
+    /* Cada link ocupa a linha toda. Fica fácil de apertar com o dedo. */
     .menu-list a {
-        display: block;
-        padding: 14px 0;
+        display: block;  /* ocupa a linha toda */
+        padding: 14px 0;  /* espaço por DENTRO da caixa */
     }
 
+    /* Tira o tracinho amarelo que aparece no computador. */
     .menu-list a::after {
-        display: none;
+        display: none;  /* esconde */
     }
 
-    /* Quando o header tem a classe "aberto" (colocada pelo menu.js): */
-
-    /* o menu aparece */
+    /* QUANDO O MENU ESTÁ ABERTO (o menu.js coloca a palavra 'aberto' na barra): o menu aparece. */
     .header.aberto .menu {
-        max-height: 420px;
+        max-height: 420px;  /* altura máxima (0 = escondido) */
     }
 
-    /* o ícone ☰ some */
+    /* Menu aberto: os 3 tracinhos somem. */
     .header.aberto .bi-list {
-        display: none;
+        display: none;  /* esconde */
     }
 
-    /* o ícone X aparece */
+    /* Menu aberto: o X aparece. */
     .header.aberto .bi-x-lg {
-        display: block;
+        display: block;  /* ocupa a linha toda */
     }
 
+    /* Quando clicamos num link que vai para uma parte da página, deixa uma folga em cima para a barra não tapar o título. */
     section {
-        scroll-margin-top: 80px;
+        scroll-margin-top: 80px;  /* folga no topo ao clicar num link */
     }
 
-    /* ---------- Hero ---------- */
+    /* A primeira tela do site (com a imagem de fundo). */
     .hero {
-        margin-top: 80px;
-        min-height: 560px;
-        /* camada branca por cima da imagem para o texto ficar legível */
+        margin-top: 80px;  /* espaço por fora, em cima */
+        min-height: 560px;  /* altura mínima */
+
         background-image:
             linear-gradient(rgba(255, 255, 255, 0.72), rgba(255, 255, 255, 0.72)),
             url('../img/hero.png');
-        background-position: 70% center;
+        background-position: 70% center;  /* posição da imagem de fundo */
     }
 
+    /* A caixa do texto da primeira tela. */
     .hero-text {
-        margin-top: 80px;
+        margin-top: 80px;  /* espaço por fora, em cima */
     }
 
+    /* O título da primeira tela. */
     .hero-title {
-        font-size: 46px;
+        font-size: 46px;  /* tamanho da letra */
     }
 
+    /* O textinho embaixo do título. */
     .hero-description {
-        font-size: 18px;
-        max-width: 520px;
+        font-size: 18px;  /* tamanho da letra */
+        max-width: 520px;  /* largura máxima */
     }
 
-    /* ---------- Tecnologias: título em cima, cards embaixo ---------- */
+    /* A parte das tecnologias (HTML, CSS, JS). O título fica em cima e os cards embaixo. */
     .tecnologias {
-        flex-direction: column;
-        align-items: center;
-        padding: 40px 24px 60px;
-        gap: 60px;
+        flex-direction: column;  /* um embaixo do outro */
+        align-items: center;  /* centraliza na vertical */
+        padding: 40px 24px 60px;  /* espaço por DENTRO da caixa */
+        gap: 60px;  /* espaço entre os itens */
     }
 
+    /* A caixa do título 'Tecnologias'. */
     .titulo-tecnologia {
-        position: static;
-        width: 100%;
-        margin: 0;
+        position: static;  /* posição normal */
+        width: 100%;  /* largura */
+        margin: 0;  /* espaço por FORA da caixa */
     }
 
+    /* A imagem do título 'Tecnologias'. */
     .titulo-tecnologia img {
-        max-width: 460px;
+        max-width: 460px;  /* largura máxima */
     }
 
+    /* A caixa que guarda os 3 cards. Eles podem pular de linha se faltar espaço. */
     .container-tecnologias {
-        width: 100%;
-        flex-direction: row;
-        flex-wrap: wrap;
-        justify-content: center;
-        align-items: stretch;
-        gap: 60px 30px;
+        width: 100%;  /* largura */
+        flex-direction: row;  /* um do lado do outro */
+        flex-wrap: wrap;  /* pode pular de linha se faltar espaço */
+        justify-content: center;  /* centraliza na horizontal */
+        align-items: stretch;  /* alinha os itens na vertical */
+        gap: 60px 30px;  /* espaço entre os itens */
     }
 
+    /* Cada card de tecnologia. */
     .card-tecnologia {
-        max-width: 280px;
+        max-width: 280px;  /* largura máxima */
     }
 
+    /* A caixa do texto dentro do card. */
     .card-tecnologia .descricao {
-        flex: 1;
+        flex: 1;  /* cresce para ocupar o espaço que sobrou */
     }
 
+    /* O texto dentro do card. */
     .card-tecnologia .descricao p {
-        font-size: 16px;
+        font-size: 16px;  /* tamanho da letra */
     }
 
-    /* ---------- PokéAPI ---------- */
+    /* O título da parte 'De onde vêm as informações'. */
     .escritas-poke-api h2 {
-        font-size: 28px;
+        font-size: 28px;  /* tamanho da letra */
     }
 
-    /* ---------- Categorias: 1 card por linha ---------- */
+    /* A parte 'Escolha sua categoria'. 'overflow-x: clip' corta o que sai para os lados, assim não aparece barra de rolagem. */
     .categorias {
-        padding: 40px 24px 70px;
-        overflow-x: clip; /* corta os Pokémon que saem para os lados, sem barra de rolagem */
+        padding: 40px 24px 70px;  /* espaço por DENTRO da caixa */
+        overflow-x: clip;  /* o que passar para os lados é cortado */
     }
 
+    /* O título da parte de categorias. */
     .topo {
-        margin-bottom: 60px;
+        margin-bottom: 60px;  /* espaço por fora, embaixo */
     }
 
+    /* Os 4 cards das categorias: 1 por linha. */
     .grid {
-        grid-template-columns: 1fr;
-        row-gap: 80px;
-        max-width: 520px;
-        margin: 0 auto;
+        grid-template-columns: 1fr;  /* quantas colunas */
+        row-gap: 80px;  /* espaço entre as linhas */
+        max-width: 520px;  /* largura máxima */
+        margin: 0 auto;  /* espaço por FORA da caixa */
     }
 
+    /* Pokémon dos cards da esquerda (Água e Planta). */
     .esquerda .pokemon { left: -20px; }
+    /* Pokémon dos cards da direita (Fogo e Terra). */
     .direita  .pokemon { right: -20px; }
 
+    /* O Bulbasaur (Planta). */
     .planta .pokemon {
-        height: 110%;
-        left: -25px;
+        height: 110%;  /* altura */
+        left: -25px;  /* distância da esquerda */
     }
 
+    /* O Charmander (Fogo). Aqui ele é aumentado com 'scale'. */
     .fogo .pokemon {
-        height: 150%;
-        right: -40px;
-        transform: scale(1.1);
+        height: 150%;  /* altura */
+        right: -40px;  /* distância da direita */
+        transform: scale(1.1);  /* aumenta um pouquinho */
     }
 }
 
-
-/* =========================================================
-   TABLET (até 768px)
-   ========================================================= */
+/* ==========================================
+   TABLET (telas de até 768px)
+   Tela mais pequena ainda.
+   ========================================== */
 @media (max-width: 768px) {
 
-    /* ---------- Hero ---------- */
+    /* A primeira tela fica mais curtinha. */
     .hero {
-        min-height: auto;
-        padding-bottom: 70px;
+        min-height: auto;  /* altura mínima */
+        padding-bottom: 70px;  /* espaço por dentro, embaixo */
     }
 
+    /* A caixa do texto da primeira tela. */
     .hero-text {
-        margin-top: 60px;
-        padding: 0 24px;
+        margin-top: 60px;  /* espaço por fora, em cima */
+        padding: 0 24px;  /* espaço por DENTRO da caixa */
     }
 
+    /* O título da primeira tela. */
     .hero-title {
-        font-size: 40px;
+        font-size: 40px;  /* tamanho da letra */
     }
 
+    /* O texto embaixo do título. */
     .hero-description {
-        font-size: 17px;
+        font-size: 17px;  /* tamanho da letra */
     }
 
-    /* ---------- Sobre ---------- */
+    /* A parte 'Conheça o projeto'. */
     .sobre {
-        padding: 70px 24px;
+        padding: 70px 24px;  /* espaço por DENTRO da caixa */
     }
 
+    /* O texto da parte 'Sobre'. Ocupa a largura toda. */
     .information {
-        width: 100%;
-        font-size: 17px;
+        width: 100%;  /* largura */
+        font-size: 17px;  /* tamanho da letra */
     }
 
-    /* ---------- PokéAPI: imagem em cima, texto embaixo ---------- */
+    /* A parte roxa da PokéAPI: a imagem fica em cima e o texto embaixo. */
     .poke-api {
-        flex-direction: column;
-        padding: 90px 24px 100px;
-        text-align: center;
+        flex-direction: column;  /* um embaixo do outro */
+        padding: 90px 24px 100px;  /* espaço por DENTRO da caixa */
+        text-align: center;  /* texto no meio */
     }
 
+    /* O fundo roxo com o cantinho cortado em diagonal. */
     .fundo-roxo {
-        clip-path: polygon(0 5%, 100% 0, 100% 100%, 0 95%);
+        clip-path: polygon(0 5%, 100% 0, 100% 100%, 0 95%);  /* recorta a caixa em um formato */
     }
 
+    /* A caixa da imagem do Mewtwo. */
     .imagem-pokemon {
-        width: 100%;
+        width: 100%;  /* largura */
     }
 
+    /* A imagem do Mewtwo. */
     .imagem-pokemon img {
-        max-width: 280px;
-        transform: none;
+        max-width: 280px;  /* largura máxima */
+        transform: none;  /* sem aumentar nem mover */
     }
 
+    /* A caixa dos textos da PokéAPI. */
     .escritas-poke-api {
-        width: 100%;
-        padding: 10px 0 0;
+        width: 100%;  /* largura */
+        padding: 10px 0 0;  /* espaço por DENTRO da caixa */
     }
 
+    /* O título da PokéAPI. */
     .escritas-poke-api h2 {
-        font-size: 26px;
+        font-size: 26px;  /* tamanho da letra */
     }
 
+    /* Os parágrafos da PokéAPI. */
     .escritas-poke-api p {
-        font-size: 16px;
-        text-align: left;
+        font-size: 16px;  /* tamanho da letra */
+        text-align: left;  /* texto na esquerda */
     }
 
-    /* ---------- Footer: logo em cima, 2 colunas embaixo ---------- */
+    /* O rodapé (a parte amarela lá embaixo). */
     .rodape {
-        padding: 40px 24px 20px;
+        padding: 40px 24px 20px;  /* espaço por DENTRO da caixa */
     }
 
+    /* O conteúdo do rodapé: 2 colunas. */
     .rodape-conteudo {
-        grid-template-columns: 1fr 1fr;
-        gap: 30px;
-        align-items: start;
+        grid-template-columns: 1fr 1fr;  /* quantas colunas */
+        gap: 30px;  /* espaço entre os itens */
+        align-items: start;  /* alinha os itens na vertical */
     }
 
+    /* A logo do rodapé ocupa a linha toda ('1 / -1' = da primeira coluna até a última). */
     .rodape-marca {
-        grid-column: 1 / -1;
+        grid-column: 1 / -1;  /* ocupa da primeira à última coluna */
     }
 
+    /* O textinho embaixo da logo do rodapé. */
     .rodape-marca p {
-        max-width: 420px;
-        margin: 0 auto;
+        max-width: 420px;  /* largura máxima */
+        margin: 0 auto;  /* espaço por FORA da caixa */
     }
 }
 
-
-/* =========================================================
-   CELULAR (até 480px)
-   ========================================================= */
+/* ==========================================
+   CELULAR (telas de até 480px)
+   Tela de celular. Tudo fica menorzinho e bem arrumado.
+   ========================================== */
 @media (max-width: 480px) {
 
-    /* ---------- Header ---------- */
+    /* A barra de cima fica ainda mais baixinha. */
     .header {
-        padding: 0 16px;
-        height: 70px;
+        padding: 0 16px;  /* espaço por DENTRO da caixa */
+        height: 70px;  /* altura */
     }
 
+    /* A logo fica menor. */
     .logo img {
-        height: 48px;
+        height: 48px;  /* altura */
     }
 
+    /* O menu desce a partir da nova altura da barra. */
     .menu {
-        top: 70px;
+        top: 70px;  /* distância do topo */
     }
 
+    /* Espaço dentro da lista de links. */
     .menu-list {
-        padding: 8px 16px 16px;
+        padding: 8px 16px 16px;  /* espaço por DENTRO da caixa */
     }
 
+    /* A folga no topo das seções acompanha a barra menor. */
     section {
-        scroll-margin-top: 70px;
+        scroll-margin-top: 70px;  /* folga no topo ao clicar num link */
     }
 
-    /* ---------- Hero ---------- */
+    /* A primeira tela. */
     .hero {
-        margin-top: 70px;
-        padding-bottom: 56px;
+        margin-top: 70px;  /* espaço por fora, em cima */
+        padding-bottom: 56px;  /* espaço por dentro, embaixo */
     }
 
+    /* A caixa do texto da primeira tela. */
     .hero-text {
-        margin-top: 48px;
-        padding: 0 16px;
+        margin-top: 48px;  /* espaço por fora, em cima */
+        padding: 0 16px;  /* espaço por DENTRO da caixa */
     }
 
+    /* O título da primeira tela. */
     .hero-title {
-        font-size: 32px;
+        font-size: 32px;  /* tamanho da letra */
     }
 
+    /* O texto embaixo do título. */
     .hero-description {
-        font-size: 16px;
+        font-size: 16px;  /* tamanho da letra */
     }
 
+    /* O botão 'Explorar categorias': ocupa a largura toda, fica fácil de apertar. */
     .hero-button {
-        align-self: stretch;  /* botão ocupa a largura toda, fica fácil de tocar */
-        text-align: center;
-        padding: 12px 20px;
+        align-self: stretch;  /* alinha este item sozinho */
+        text-align: center;  /* texto no meio */
+        padding: 12px 20px;  /* espaço por DENTRO da caixa */
     }
 
-    /* ---------- Sobre ---------- */
+    /* A parte 'Conheça o projeto'. */
     .sobre {
-        padding: 56px 16px;
+        padding: 56px 16px;  /* espaço por DENTRO da caixa */
     }
 
+    /* O texto da parte 'Sobre'. */
     .information {
-        font-size: 16px;
-        text-align: left;
+        font-size: 16px;  /* tamanho da letra */
+        text-align: left;  /* texto na esquerda */
     }
 
-    /* ---------- Tecnologias: 1 card por linha ---------- */
+    /* A parte das tecnologias. */
     .tecnologias {
-        padding: 30px 16px 50px;
-        gap: 40px;
+        padding: 30px 16px 50px;  /* espaço por DENTRO da caixa */
+        gap: 40px;  /* espaço entre os itens */
     }
 
+    /* Os cards de tecnologia: 1 por linha. */
     .container-tecnologias {
-        flex-direction: column;
-        align-items: center;
-        gap: 50px;
+        flex-direction: column;  /* um embaixo do outro */
+        align-items: center;  /* centraliza na vertical */
+        gap: 50px;  /* espaço entre os itens */
     }
 
+    /* Cada card de tecnologia. */
     .card-tecnologia {
-        max-width: 300px;
+        max-width: 300px;  /* largura máxima */
     }
 
-    /* ---------- PokéAPI ---------- */
+    /* A parte roxa da PokéAPI. */
     .poke-api {
-        padding: 70px 16px 80px;
+        padding: 70px 16px 80px;  /* espaço por DENTRO da caixa */
     }
 
+    /* A imagem do Mewtwo. */
     .imagem-pokemon img {
-        max-width: 220px;
+        max-width: 220px;  /* largura máxima */
     }
 
+    /* O título da PokéAPI. */
     .escritas-poke-api h2 {
-        font-size: 22px;
+        font-size: 22px;  /* tamanho da letra */
     }
 
+    /* O botão 'Conheça a PokéAPI': ocupa a largura toda. */
     .link-pokeapi {
-        width: 100%;
-        justify-content: center;
+        width: 100%;  /* largura */
+        justify-content: center;  /* centraliza na horizontal */
     }
 
-    /* ---------- Categorias ---------- */
+    /* A parte das categorias. */
     .categorias {
-        padding: 30px 16px 60px;
+        padding: 30px 16px 60px;  /* espaço por DENTRO da caixa */
     }
 
+    /* O textinho embaixo do título das categorias. */
     .descricao-categoria {
-        font-size: 0.95rem;
+        font-size: 0.95rem;  /* tamanho da letra */
     }
 
+    /* Espaço entre os cards das categorias. */
     .grid {
-        row-gap: 70px;
+        row-gap: 70px;  /* espaço entre as linhas */
     }
 
+    /* Cada card de categoria. */
     .card {
-        min-height: 170px;
+        min-height: 170px;  /* altura mínima */
     }
 
-    /* Tamanhos menores para o Pokémon não ficar por cima do texto */
+    /* Os Pokémon dos cards ficam menores para não cobrir o texto. */
     .pokemon {
-        height: 95%;
+        height: 95%;  /* altura */
     }
 
+    /* Pokémon dos cards da esquerda. */
     .esquerda .pokemon { left: -14px; }
+    /* Pokémon dos cards da direita. */
     .direita  .pokemon { right: -14px; }
 
+    /* O Bulbasaur. */
     .planta .pokemon {
-        height: 78%;
-        left: -16px;
+        height: 78%;  /* altura */
+        left: -16px;  /* distância da esquerda */
     }
 
+    /* O Charmander. */
     .fogo .pokemon {
-        height: 135%;
-        right: -30px;
-        transform: none;
+        height: 135%;  /* altura */
+        right: -30px;  /* distância da direita */
+        transform: none;  /* sem aumentar nem mover */
     }
 
+    /* O Sandslash. */
     .terra .pokemon {
-        height: 85%;
-        right: -34px;
+        height: 85%;  /* altura */
+        right: -34px;  /* distância da direita */
     }
 
+    /* A caixa de texto dentro do card. */
     .texto {
-        width: 56%;
-        padding: 20px 16px 16px;
+        width: 56%;  /* largura */
+        padding: 20px 16px 16px;  /* espaço por DENTRO da caixa */
     }
 
+    /* O nome da categoria (Água, Fogo...). */
     .texto h2 {
-        font-size: 1.4rem;
+        font-size: 1.4rem;  /* tamanho da letra */
     }
 
+    /* A frasezinha do card. */
     .texto p {
-        font-size: 0.9rem;
-        margin-bottom: 14px;
+        font-size: 0.9rem;  /* tamanho da letra */
+        margin-bottom: 14px;  /* espaço por fora, embaixo */
     }
 
+    /* O botão do card. */
     .botao {
-        font-size: 0.85rem;
+        font-size: 0.85rem;  /* tamanho da letra */
     }
 
+    /* A setinha do botão. */
     .botao i {
-        font-size: 1.4rem;
+        font-size: 1.4rem;  /* tamanho da letra */
     }
 
-    /* ---------- Footer: tudo em 1 coluna ---------- */
+    /* O rodapé: tudo em 1 coluna e centralizado. */
     .rodape-conteudo {
-        grid-template-columns: 1fr;
-        text-align: center;
-        gap: 24px;
+        grid-template-columns: 1fr;  /* quantas colunas */
+        text-align: center;  /* texto no meio */
+        gap: 24px;  /* espaço entre os itens */
     }
 
+    /* A logo do rodapé. */
     .logo-footer {
-        width: 200px;
+        width: 200px;  /* largura */
     }
 
+    /* O título de cada coluna do rodapé (Explorar, Projeto). */
     .rodape-coluna h3 {
-        margin-bottom: 10px;
+        margin-bottom: 10px;  /* espaço por fora, embaixo */
     }
 
+    /* Tira a bolinha antes de cada link do rodapé. */
     .rodape-coluna li::before {
-        content: "";
+        content: "";  /* texto escondido antes do item */
     }
 
+    /* A linha dos direitos autorais, lá no final. */
     .rodape-final {
-        font-size: 0.8rem;
+        font-size: 0.8rem;  /* tamanho da letra */
     }
 }
 
-
-/* =========================================================
-   CELULAR PEQUENO (até 360px)
-   ========================================================= */
+/* ==========================================
+   CELULAR PEQUENO (telas de até 360px)
+   Celular bem pequeno. Só pequenos ajustes.
+   ========================================== */
 @media (max-width: 360px) {
 
+    /* O título fica ainda menor. */
     .hero-title {
-        font-size: 28px;
+        font-size: 28px;  /* tamanho da letra */
     }
 
+    /* O Charmander. */
     .fogo .pokemon {
-        height: 110%;
-        right: -34px;
+        height: 110%;  /* altura */
+        right: -34px;  /* distância da direita */
     }
 
+    /* A caixa de texto do card. */
     .texto {
-        width: 58%;
+        width: 58%;  /* largura */
     }
 }
 
-
-/* =========================================================
-   PÁGINA EQUIPE
-   3 cards no computador → 2 no tablet → 1 no celular
-   ========================================================= */
+/* ==========================================
+   PÁGINA EQUIPE - tablet (até 992px)
+   3 cards por linha no computador, 2 no tablet.
+   ========================================== */
 @media (max-width: 992px) {
+    /* A página da equipe: espaço em volta de tudo. */
     .equipe {
-        padding: 130px 24px 80px;
+        padding: 130px 24px 80px;  /* espaço por DENTRO da caixa */
     }
 
+    /* A caixa que guarda os cards dos integrantes. */
     .cards-equipe {
-        gap: 32px;
+        gap: 32px;  /* espaço entre os itens */
     }
 
+    /* Cada card de integrante: 2 por linha. O 'calc' faz uma conta: (largura toda - espaço) dividido por 2. */
     .card-equipe {
-        width: calc((100% - 32px) / 2);   /* 2 cards por linha */
+        width: calc((100% - 32px) / 2);  /* largura */
     }
 
+    /* O título 'Conheça o INOVA DEV'. */
     .titulo-equipe h1 {
-        font-size: 44px;
+        font-size: 44px;  /* tamanho da letra */
     }
 }
 
+/* ==========================================
+   PÁGINA EQUIPE - celular (até 600px)
+   1 card por linha no celular.
+   ========================================== */
 @media (max-width: 600px) {
+    /* A página da equipe: espaço em volta de tudo. */
     .equipe {
-        padding: 110px 16px 60px;
+        padding: 110px 16px 60px;  /* espaço por DENTRO da caixa */
     }
 
+    /* A caixa do título da equipe. */
     .titulo-equipe {
-        margin-bottom: 44px;
+        margin-bottom: 44px;  /* espaço por fora, embaixo */
     }
 
+    /* O título 'Conheça o INOVA DEV' fica menor. */
     .titulo-equipe h1 {
-        font-size: 34px;
-        -webkit-text-stroke: 1.5px #2a4b9b;
-        text-shadow: 3px 3px 0 #2a4b9b;
+        font-size: 34px;  /* tamanho da letra */
+        -webkit-text-stroke: 1.5px #2a4b9b;  /* contorno da letra */
+        text-shadow: 3px 3px 0 #2a4b9b;  /* sombra da letra */
     }
 
+    /* O textinho embaixo do título. */
     .titulo-equipe p {
-        font-size: 16px;
+        font-size: 16px;  /* tamanho da letra */
     }
 
+    /* Cada card de integrante: 1 por linha. */
     .card-equipe {
-        width: 100%;                      /* 1 card por linha */
-        max-width: 400px;
+        width: 100%;  /* largura */
+        max-width: 400px;  /* largura máxima */
     }
 
+    /* O botão 'Ver GitHub': ocupa a largura toda. */
     .github {
-        align-self: stretch;
-        justify-content: center;
+        align-self: stretch;  /* alinha este item sozinho */
+        justify-content: center;  /* centraliza na horizontal */
     }
 }
 
-
-/* =========================================================
-   PÁGINAS DE TIPO (Fogo, Água, Planta, Terra)
-   Cartas: 3 no computador → 2 no tablet → 1 no celular
-   ========================================================= */
+/* ==========================================
+   PÁGINAS DE FOGO, ÁGUA, TERRA E PLANTA - tablet (até 992px)
+   Cartas: 3 por linha no computador, 2 no tablet.
+   ========================================== */
 @media (max-width: 992px) {
+    /* O conteúdo da página (Fogo, Água...) desce um pouco para não ficar embaixo da barra. */
     .pagina-tipo main {
-        padding-top: 80px;      /* header fica com 80px */
+        padding-top: 80px;  /* espaço por dentro, em cima */
     }
 
-    .banner-texto h1 {
-        font-size: 46px;
-    }
-
+    /* As cartas dos Pokémon: 2 por linha. */
     .grid-cartas {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 30px;
+        grid-template-columns: repeat(2, 1fr);  /* quantas colunas */
+        gap: 30px;  /* espaço entre os itens */
     }
 }
 
+/* ==========================================
+   PÁGINAS DE FOGO, ÁGUA, TERRA E PLANTA - tablet pequeno (até 768px)
+   A imagem do Pokémon vai para cima e o texto fica embaixo.
+   ========================================== */
 @media (max-width: 768px) {
-    /* Banner: imagem em cima, texto embaixo */
+
+    /* O banner colorido lá de cima. */
     .banner-tipo {
-        padding: 40px 24px 70px;
-        clip-path: polygon(0 0, 100% 0, 100% 94%, 0 100%);
+        padding: 40px 24px 70px;  /* espaço por DENTRO da caixa */
+        clip-path: polygon(0 0, 100% 0, 100% 94%, 0 100%);  /* recorta a caixa em um formato */
     }
 
+    /* Texto e imagem ficam um embaixo do outro, centralizados. */
     .banner-conteudo {
-        grid-template-columns: 1fr;
-        gap: 20px;
-        text-align: center;
+        grid-template-columns: 1fr;  /* quantas colunas */
+        gap: 20px;  /* espaço entre os itens */
+        text-align: center;  /* texto no meio */
     }
 
+    /* A imagem do Pokémon do banner vai para cima do texto (order: -1 = primeiro da fila). */
     .banner-imagem {
-        order: -1;              /* passa a imagem para cima */
+        order: -1;  /* ordem na fila (número menor vem primeiro) */
     }
 
+    /* A imagem do Pokémon fica menorzinha. */
     .banner-imagem img {
-        max-width: 240px;
-        max-height: 220px;
+        max-width: 240px;  /* largura máxima */
+        max-height: 220px;  /* altura máxima (0 = escondido) */
     }
 
+    /* O título em imagem (Pokémon de Fogo...): fica no meio da tela. */
+    .banner-titulo img {
+        margin: 0 auto;  /* espaço por FORA da caixa */
+        max-width: 420px;  /* largura máxima */
+    }
+
+    /* O textinho do banner. */
     .banner-texto p {
-        margin-left: auto;
-        margin-right: auto;
-        text-align: left;
+        margin-left: auto;  /* espaço por fora, na esquerda */
+        margin-right: auto;  /* espaço por fora, na direita */
+        text-align: left;  /* texto na esquerda */
     }
 
+    /* As caixinhas 'Forte contra' e 'Fraco contra'. */
     .vantagens li {
-        text-align: left;
+        text-align: left;  /* texto na esquerda */
     }
 
+    /* O título 'Cartas de Fogo'. */
     .titulo-cartas {
-        font-size: 30px;
+        font-size: 30px;  /* tamanho da letra */
     }
 }
 
+/* ==========================================
+   PÁGINAS DE FOGO, ÁGUA, TERRA E PLANTA - celular grande (até 600px)
+   Cartas: 1 por linha.
+   ========================================== */
 @media (max-width: 600px) {
+    /* As cartas: 1 por linha. */
     .grid-cartas {
-        grid-template-columns: 1fr;
-        max-width: 380px;
-        margin: 0 auto;
+        grid-template-columns: 1fr;  /* quantas colunas */
+        max-width: 380px;  /* largura máxima */
+        margin: 0 auto;  /* espaço por FORA da caixa */
     }
 
+    /* A caixa da imagem dentro da carta. */
     .carta-imagem {
-        height: 220px;
+        height: 220px;  /* altura */
     }
 
+    /* A parte onde ficam as cartas. */
     .secao-cartas {
-        padding: 20px 16px 70px;
+        padding: 20px 16px 70px;  /* espaço por DENTRO da caixa */
     }
 }
 
+/* ==========================================
+   PÁGINAS DE FOGO, ÁGUA, TERRA E PLANTA - celular (até 480px)
+   Ajustes finais para celular.
+   ========================================== */
 @media (max-width: 480px) {
+    /* O conteúdo desce um pouco para não ficar embaixo da barra. */
     .pagina-tipo main {
-        padding-top: 70px;      /* header fica com 70px */
+        padding-top: 70px;  /* espaço por dentro, em cima */
     }
 
+    /* O banner colorido lá de cima. */
     .banner-tipo {
-        padding: 30px 16px 60px;
+        padding: 30px 16px 60px;  /* espaço por DENTRO da caixa */
     }
 
-    .banner-texto h1 {
-        font-size: 36px;
-        -webkit-text-stroke: 1.5px #2a4b9b;
-        text-shadow: 3px 3px 0 #2a4b9b;
-    }
-
+    /* O textinho do banner. */
     .banner-texto p {
-        font-size: 16px;
+        font-size: 16px;  /* tamanho da letra */
     }
 
+    /* As caixinhas 'Forte contra' e 'Fraco contra'. */
     .vantagens li {
-        font-size: 15px;
+        font-size: 15px;  /* tamanho da letra */
     }
 }

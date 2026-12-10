@@ -1,13 +1,8 @@
-/* =========================================================
-   PÁGINA EQUIPE
-   Mesmas cores e fontes do resto do site:
-   amarelo #ffe783 · azul-escuro #222b4c · fontes K2D e Quantico
-   ========================================================= */
 
-/* Link "Equipe" marcado no menu */
+/* Link "Equipe" marcado no menu
 .menu-list a.ativo::after {
     width: 100%;
-}
+} */
 
 
 /* === SEÇÃO === */
@@ -25,7 +20,7 @@
 }
 
 /* Etiqueta amarela em cima do título */
-.selo {
+/* .selo {
     display: inline-flex;
     align-items: center;
     gap: 8px;
@@ -43,7 +38,7 @@
     border: 1px solid #222b4c;
     border-radius: 50px;
     box-shadow: 2px 2px 0 #222b4c;
-}
+} */
 
 /* Título no estilo do logo Pokémon: amarelo com contorno azul */
 .titulo-equipe h1 {

@@ -1,23 +1,10 @@
-/* =========================================================
-   CARDS.CSS — páginas de tipo (Fogo, Água, Planta, Terra)
-   ========================================================= */
 
-
-/* === CORES DE CADA PÁGINA ===
-   --cor       → cor principal (a mesma dos cards da página inicial)
-   --cor-forte → versão mais escura, para detalhes
-   --cor-clara → versão bem clarinha, para fundos               */
 .pagina-fogo   { --cor: #f3b9a3; --cor-forte: #e0603a; --cor-clara: #fdf0ea; }
 .pagina-agua   { --cor: #7fc8e2; --cor-forte: #2f8fc4; --cor-clara: #eaf6fb; }
 .pagina-planta { --cor: #9dd3aa; --cor-forte: #3f9a5a; --cor-clara: #edf7f0; }
 .pagina-terra  { --cor: #d8b76c; --cor-forte: #a3772a; --cor-clara: #f9f2e2; }
 
 
-/* === CORREÇÃO DO FOOTER SUBINDO ===
-   O header é "fixed" (flutua por cima da página), então ele não ocupa espaço.
-   Quando a página tem pouco conteúdo, o footer sobe para o meio da tela.
-   Solução: o body vira uma coluna com altura mínima da tela toda,
-   e o <main> cresce para empurrar o footer até o final.            */
 .pagina-tipo {
     min-height: 100vh;
     display: flex;
@@ -29,15 +16,13 @@
     padding-top: 100px; /* altura do header fixo */
 }
 
-/* Link da página atual marcado no menu */
+/* Link da página atual marcado no menu
 .menu-list a.ativo::after {
     width: 100%;
-}
+} */
 
 
-/* =========================================================
-   BANNER DO TIPO
-   ========================================================= */
+/* === BANNER DO TIPO === */
 .banner-tipo {
     background:
         radial-gradient(circle at 80% 40%, rgba(255, 255, 255, 0.55), transparent 45%),
@@ -57,7 +42,7 @@
 }
 
 /* Etiqueta amarela (igual à da página Equipe) */
-.selo {
+/* .selo {
     display: inline-flex;
     align-items: center;
     gap: 8px;
@@ -75,7 +60,7 @@
     border: 1px solid #222b4c;
     border-radius: 50px;
     box-shadow: 2px 2px 0 #222b4c;
-}
+} */
 
 /* Título no estilo do logo Pokémon */
 .banner-texto h1 {
@@ -137,16 +122,8 @@
     animation: flutuar 4s ease-in-out infinite;
 }
 
-/* Pokémon "flutuando" devagar */
-@keyframes flutuar {
-    0%, 100% { transform: translateY(0); }
-    50%      { transform: translateY(-12px); }
-}
 
-
-/* =========================================================
-   SEÇÃO DAS CARTAS
-   ========================================================= */
+/* === SEÇÃO DAS CARTAS === */
 .secao-cartas {
     max-width: 1150px;
     margin: 0 auto;
@@ -196,21 +173,11 @@
 }
 
 .carta:hover {
-    transform: translateY(-8px) rotate(-1deg);
+    transform: translateY(-8px) ;
     box-shadow: 9px 12px 0 #222b4c;
-}
+} 
 
-/* Cartas aparecem uma depois da outra */
-.carta:nth-child(2) { animation-delay: 0.08s; }
-.carta:nth-child(3) { animation-delay: 0.16s; }
-.carta:nth-child(4) { animation-delay: 0.24s; }
-.carta:nth-child(5) { animation-delay: 0.32s; }
-.carta:nth-child(6) { animation-delay: 0.40s; }
 
-@keyframes aparecer {
-    from { opacity: 0; transform: translateY(20px); }
-    to   { opacity: 1; transform: translateY(0); }
-}
 
 /* Nome + HP */
 .carta-topo {
@@ -408,9 +375,6 @@
     border-radius: 50%;
 }
 
-@keyframes girar {
-    to { transform: rotate(360deg); }
-}
 
 /* Botão "Tentar de novo" */
 .botao-tentar {

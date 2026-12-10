@@ -19,7 +19,7 @@
     <link rel="stylesheet" href="../css/responsivo.css">
 </head>
 
-<!-- data-tipo = tipo em inglês que o api.js vai buscar -->
+<!-- data-tipo = o tipo em inglês. O api.js lê isso para saber qual Pokémon buscar -->
 <body class="pagina-tipo pagina-fogo" data-tipo="fire">
       <!-- === HEADER ==== -->
     <header class="header">
@@ -57,8 +57,11 @@
       <div class="banner-conteudo">
 
         <div class="banner-texto">
-          <span class="selo"><i class="bi bi-fire"></i> Tipo Fogo</span>
-          <h1>Pokémon de Fogo</h1>
+          <!-- <span class="selo"><i class="bi bi-fire"></i> Tipo Fogo</span> -->
+          <!-- Título em imagem (antes era um h1) -->
+          <div class="banner-titulo">
+            <img src="../img/titulo-fogo.png" alt="Pokémon de Fogo">
+          </div>
           <p>Os Pokémon do tipo Fogo são conhecidos pela força, pela coragem e pela energia. Muitos têm chamas no corpo, que ficam mais fortes quando eles estão animados ou prontos para batalhar.</p>
 
           <ul class="vantagens">
@@ -74,18 +77,18 @@
       </div>
     </section>
 
-    <!-- === CARTAS (criadas pelo api.js) === -->
+    <!-- === CARTAS === -->
     <section class="secao-cartas">
       <h2 class="titulo-cartas">Cartas de Fogo</h2>
       <p class="subtitulo-cartas">Dados carregados em tempo real da PokéAPI.</p>
 
-      <!-- Mensagem de carregando / erro -->
+      <!-- O api.js escreve aqui o "carregando" e o erro -->
       <div id="mensagem" class="mensagem"></div>
 
-      <!-- As cartas aparecem aqui -->
+      <!-- O api.js coloca as cartas aqui -->
       <div id="cartas" class="grid-cartas"></div>
 
-      <!-- Modelo da carta: o JavaScript apenas preenche estas partes. -->
+      <!-- Molde da carta: o api.js copia isto 6 vezes e preenche com os dados -->
       <template id="modelo-carta">
         <article class="carta">
           <div class="carta-topo">
@@ -163,7 +166,8 @@
     </div>
   </footer>
 
-  <script src="../js/menu.js"></script>
-  <script src="../js/api.js"></script>
+  <!-- Scripts ficam no fim para o HTML já existir quando o JS rodar -->
+  <script src="../js/menu.js"></script>  <!-- menu do celular -->
+  <script src="../js/api.js"></script>   <!-- busca os Pokémon e cria as cartas -->
 </body>
 </html>
