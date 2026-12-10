@@ -743,27 +743,34 @@
 }
 
 /* ==========================================
-   PÁGINAS DE FOGO, ÁGUA, TERRA E PLANTA - celular (até 480px)
-   Ajustes finais para celular.
+   CELULAR PEQUENO - até 480px
    ========================================== */
+
 @media (max-width: 480px) {
-    /* O conteúdo desce um pouco para não ficar embaixo da barra. */
+
     .pagina-tipo main {
-        padding-top: 70px;  /* espaço por dentro, em cima */
+        padding-top: 70px;
     }
 
-    /* O banner colorido lá de cima. */
     .banner-tipo {
-        padding: 30px 16px 60px;  /* espaço por DENTRO da caixa */
+        padding: 25px 16px 50px;
     }
 
-    /* O textinho do banner. */
+    .banner-imagem img {
+        max-width: 170px;
+        max-height: 170px;
+    }
+
+    .banner-titulo img {
+        width: 100%;
+        max-width: 100%;
+    }
+
     .banner-texto p {
-        font-size: 16px;  /* tamanho da letra */
+        font-size: 15px;
     }
 
-    /* As caixinhas 'Forte contra' e 'Fraco contra'. */
     .vantagens li {
-        font-size: 15px;  /* tamanho da letra */
+        font-size: 14px;
     }
 }
