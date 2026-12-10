@@ -1,3 +1,35 @@
+## 1. Documentação completa de Requisitos no README.md (RFs, RNFs e Regras de Negócio).
+
+**Requisito funcional** 
+
+RF01 — Consulta de Pokémon por categoria: O sistema deverá consultar a PokéAPI para obter os Pokémon de cada tipo elemental e apresentar dinamicamente pelo menos seis cartas em cada página temática.
+RF02 — Navegação entre páginas: O sistema deverá disponibilizar um menu de navegação que permita ao usuário acessar a página inicial, as quatro páginas elementais (Fogo, Água, Terra e Planta) e a página da equipe.
+RF03 — Exibição das cartas: O sistema deverá apresentar cartas colecionáveis contendo o nome do Pokémon, número de identificação, imagem oficial, tipos, altura e peso.
+RF04 — Exibição de atributos: O sistema deverá apresentar informações adicionais dos Pokémon, incluindo seus pontos de vida (HP), nas respectivas cartas.
+RF05 — Apresentação da equipe: O sistema deverá possuir uma página específica para apresentar os integrantes do projeto, contendo foto, nome completo, função, atribuições e link do GitHub individual.
+RF06 — Apresentação do projeto: O sistema deverá possuir uma página inicial com informações sobre o PokéCards TCG, sua finalidade, tecnologias utilizadas e acesso às categorias elementais.
+RF07 — Feedback de carregamento: O sistema deverá apresentar uma mensagem visual de carregamento enquanto os dados dos Pokémon estiverem sendo solicitados à PokéAPI, informando ao usuário que as cartas estão sendo carregadas.
+RF08 — Tratamento de erros: O sistema deverá apresentar uma mensagem informativa caso ocorra alguma falha na conexão com a PokéAPI ou no carregamento dos dados, evitando que a página fique sem resposta ou apresente informações incorretas.
+
+**Requisitos Não Funcionais (RNF)**
+
+RNF01 — Responsividade: O site deverá possuir layout responsivo, apresentando três colunas em computadores, duas em tablets e uma em smartphones, utilizando CSS Grid ou Flexbox.
+RNF02 — Tecnologias: O sistema deverá ser desenvolvido utilizando HTML5, CSS3 e JavaScript ES6, com consumo de dados por meio de uma API REST.
+RNF03 — Organização do código: Os arquivos deverão ser organizados em pastas específicas para páginas, estilos, scripts e imagens, facilitando a manutenção e atualização do projeto.
+RNF04 — Usabilidade: O site deverá apresentar uma interface intuitiva, com textos legíveis, elementos visuais organizados e navegação simples para os usuários.
+RNF05 — Compatibilidade: O site deverá funcionar corretamente nos principais navegadores modernos, como Google Chrome, Microsoft Edge e Mozilla Firefox.
+RNF06 — Estrutura semântica: O sistema deverá utilizar elementos semânticos do HTML5 para estruturar o conteúdo das páginas, garantindo melhor organização, compreensão e manutenção do código.
+
+**Regras de Negócio (RN)**
+
+RN01 — Conversão de altura e peso: Como a PokéAPI fornece a altura em decímetros e o peso em hectogramas, o sistema deverá converter ambos os valores dividindo-os por 10, apresentando as medidas em metros e quilogramas.
+RN02 — Padronização dos nomes: Os nomes dos Pokémon deverão ser apresentados em letras maiúsculas nas cartas colecionáveis.
+RN03 — Classificação por tipo: Cada página elemental deverá apresentar somente Pokémon pertencentes ao respectivo tipo, conforme as informações fornecidas pela PokéAPI.
+RN04 — Quantidade de cartas: Cada página temática deverá apresentar pelo menos seis cartas de Pokémon, obtidas dinamicamente por meio da API, considerando os seis primeiros resultados retornados pela consulta.
+RN05 — Integridade dos dados: As informações apresentadas nas cartas deverão corresponder aos dados retornados pela PokéAPI, sem alterações indevidas nos nomes, números de identificação, tipos ou atributos dos Pokémon. 
+
+
+
 # PokéCards TCG — guia do projeto
 
 Projeto desenvolvido pela equipe INOVA DEV. O site apresenta Pokémon separados por categoria e consulta os dados na [PokéAPI](https://pokeapi.co/).
