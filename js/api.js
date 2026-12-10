@@ -82,7 +82,7 @@ async function buscarPokemons() {
 
             // Se deu erro, avisa o catch
             if (respostaPokemon.ok == false) {
-                throw new Error("Não foi possível carregar um Pokémon.");
+                throw new Error("Não foi possível carregar qualquer Pokémon.");
             }
 
             // Lê os dados e guarda na caixa
