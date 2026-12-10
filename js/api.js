@@ -26,8 +26,7 @@ const TIPOS_PT = {
     fairy: "Fada"
 };
 
-// Pega o tipo que está escrito no <body> do HTML (data-tipo="fire")
-// Assim o mesmo JS funciona nas 4 páginas
+// Assim o mesmo JS funciona nas 4 páginas / ele identifica o tipo de Pokémon que a página quer mostrar
 const tipoDaPagina = document.body.dataset.tipo;
 
 // Pega a caixa onde as cartas vão aparecer
@@ -36,17 +35,14 @@ const areaCartas = document.getElementById("cartas");
 // Pega a caixa onde aparece "carregando" ou o erro
 const mensagem = document.getElementById("mensagem");
 
-
-// ---------- PARTE 2: BUSCAR OS POKÉMON ----------
-
 // "async" avisa que essa função vai ter que esperar a internet
 async function buscarPokemons() {
 
     // Mostra o "carregando" na tela
     mostrarCarregando();
 
-    // try = tenta fazer. Se der erro, pula para o catch lá embaixo
-    try {
+    // try = tenta fazer. Se der erro, pula para o catch lá embaixo + buscar pokemon
+    try { 
 
         // fetch = vai na internet buscar. "await" = espera chegar.
         const resposta = await fetch(URL_API + "/type/" + tipoDaPagina);
@@ -106,7 +102,6 @@ async function buscarPokemons() {
 }
 
 
-// ---------- PARTE 3: CRIAR UMA CARTA ----------
 
 // Função de ajuda: cria uma tag nova.
 // Você diz qual tag (tag), qual classe (classe) e qual texto (texto).
@@ -131,78 +126,73 @@ function criarCarta(pokemon) {
     // Começa com a imagem pequena
     let imagem = pokemon.sprites.front_default;
 
-    // Se existir uma imagem grande e bonita, troca por ela
+    // melhora o tamanho da imagem para o card
     if (pokemon.sprites.other) {
-        if (pokemon.sprites.other["official-artwork"]) {
-            if (pokemon.sprites.other["official-artwork"].front_default) {
-                imagem = pokemon.sprites.other["official-artwork"].front_default;
-            }
-        }
-    }
+    imagem = pokemon.sprites.other["official-artwork"].front_default;
+}
+// sprites =  pasta do PokeAPI  **caminho para encontrar imagem bonita
 
-    // --- Número do Pokémon com zeros na frente (4 vira 004) ---
-    let numero = String(pokemon.id);   // transforma o número em texto
-    if (pokemon.id < 10) {
-        numero = "00" + pokemon.id;
-    } else if (pokemon.id < 100) {
-        numero = "0" + pokemon.id;
-    }
+    // // --- Número do Pokémon com zeros na frente (4 vira 004) ---
+    // let numero = String(pokemon.id);   // transforma o número em texto
+    // if (pokemon.id < 10) {
+    //     numero = "00" + pokemon.id;
+    // } else if (pokemon.id < 100) {
+    //     numero = "0" + pokemon.id;
+    // }
+
+    // --- Número do Pokémon ---
+    let numero = pokemon.id;
 
     // --- Altura e peso ---
     // A API manda em medidas pequenas, por isso divide por 10
     // toFixed(1) deixa 1 casa depois da vírgula
     // replace troca o ponto pela vírgula (0.6 vira 0,6)
-    const altura = (pokemon.height / 10).toFixed(1).replace(".", ",");
-    const peso = (pokemon.weight / 10).toFixed(1).replace(".", ",");
+    // --- ALTURA E PESO ---
+const altura = pokemon.height / 10;
+const peso = pokemon.weight / 10;
 
-    // --- CARTA (a tag de fora, que guarda tudo) ---
-    const carta = criarTag("article", "carta", "");
+// --- CARTA ---
+const carta = criarTag("article", "carta", "");
 
-    // --- TOPO: nome e HP ---
-    const topo = criarTag("div", "carta-topo", "");
-    const nome = criarTag("h3", "carta-nome", pokemon.name.toUpperCase());
+// --- TOPO ---
+const topo = criarTag("div", "carta-topo", "");
+const nome = criarTag("h3", "carta-nome", pokemon.name.toUpperCase());
 
-    const hp = criarTag("p", "carta-hp", "");
-    const textoHp = criarTag("span", "", "HP");
-    const valorHp = criarTag("span", "valor-hp", pegarStatus(pokemon, "hp"));
-    hp.appendChild(textoHp);
-    hp.appendChild(document.createTextNode(" "));   // um espacinho entre HP e o número
-    hp.appendChild(valorHp);
+const hp = criarTag("p", "carta-hp", "HP " + pegarStatus(pokemon, "hp"));
 
-    topo.appendChild(nome);
-    topo.appendChild(hp);
+topo.appendChild(nome);
+topo.appendChild(hp);
 
     // --- IMAGEM do Pokémon ---
-    const caixaImagem = criarTag("div", "carta-imagem", "");
-    const foto = document.createElement("img");
-    if (imagem != null) {
-        foto.src = imagem;            // endereço da foto
-    }
-    foto.alt = pokemon.name;          // texto alternativo (leitores de tela)
-    foto.loading = "lazy";            // só carrega a foto quando ela chega perto da tela
-    caixaImagem.appendChild(foto);
+    // --- IMAGEM DO POKÉMON ---
+const caixaImagem = criarTag("div", "carta-imagem", "");
+const foto = criarTag("img", "", "");
+
+foto.src = imagem;
+foto.alt = pokemon.name;
+
+caixaImagem.appendChild(foto);
 
     // --- FAIXA com número, altura e peso ---
     const faixa = criarTag("p", "carta-faixa",
-        "Nº " + numero + " · Altura: " + altura + " m · Peso: " + peso + " kg");
+        "Nº " + numero + "  Altura: " + altura + " m  Peso: " + peso + " kg");
 
     // --- TIPOS (Fogo, Voador, etc.) ---
     const caixaTipos = criarTag("div", "carta-tipos", "");
 
-    // Repete para cada tipo do Pokémon (ele pode ter 1 ou 2)
-    for (let i = 0; i < pokemon.types.length; i++) {
-        const nomeTipo = pokemon.types[i].type.name;   // ex: "fire"
+    // --- TIPOS DO POKÉMON ---
+for (let i = 0; i < pokemon.types.length; i++) {
 
-        // Procura a tradução. Se não achar, usa o nome em inglês.
-        let nomeBonito = nomeTipo;
-        if (TIPOS_PT[nomeTipo]) {
-            nomeBonito = TIPOS_PT[nomeTipo];
-        }
+    const nomeTipo = pokemon.types[i].type.name;
+    let traducao = nomeTipo;
 
-        // A classe "tipo-fire" faz o CSS pintar a etiqueta da cor certa
-        const etiqueta = criarTag("span", "tipo tipo-" + nomeTipo, nomeBonito);
-        caixaTipos.appendChild(etiqueta);
+    if (TIPOS_PT[nomeTipo]) {
+        traducao = TIPOS_PT[nomeTipo];
     }
+
+    const etiqueta = criarTag("span", "tipo tipo-" + nomeTipo, traducao);
+    caixaTipos.appendChild(etiqueta);
+}
 
     // --- STATUS: ataque e defesa ---
     const lista = criarTag("ul", "carta-status", "");
@@ -246,34 +236,28 @@ function criarCarta(pokemon) {
 }
 
 
-// ---------- PARTE 4: PEGAR UM STATUS ----------
-
 // Os status (hp, attack, defense...) vêm numa lista.
 // Esta função olha item por item até achar o que a gente pediu.
+// --- PEGAR STATUS DO POKÉMON ---
 function pegarStatus(pokemon, nomeStatus) {
 
-    // Repete para cada item da lista
     for (let i = 0; i < pokemon.stats.length; i++) {
 
-        // Se o nome do item for o que a gente quer...
         if (pokemon.stats[i].stat.name == nomeStatus) {
-            // ...devolve o valor dele e termina
             return pokemon.stats[i].base_stat;
         }
     }
 
-    // Se não achou nenhum, devolve um traço
     return "-";
 }
 
 
-// ---------- PARTE 5: MENSAGENS NA TELA ----------
-
-// Mostra "Carregando cartas..." com a pokébola girando
+// --- MOSTRAR CARREGAMENTO ---
 function mostrarCarregando() {
-    areaCartas.textContent = "";                  // limpa as cartas antigas
-    mensagem.textContent = "";                    // limpa a mensagem antiga
-    mensagem.className = "mensagem carregando";   // muda a classe (o CSS cuida do visual)
+
+    areaCartas.textContent = "";
+    mensagem.textContent = "";
+    mensagem.className = "mensagem carregando";
 
     const pokebola = criarTag("span", "pokebola-girando", "");
     const texto = criarTag("p", "", "Carregando cartas...");
@@ -282,30 +266,30 @@ function mostrarCarregando() {
     mensagem.appendChild(texto);
 }
 
-// Mostra o aviso de erro com um botão
+
+// --- MOSTRAR ERRO ---
 function mostrarErro() {
+
     areaCartas.textContent = "";
     mensagem.textContent = "";
     mensagem.className = "mensagem erro";
 
-    const texto = criarTag("p", "", "Não foi possível carregar as cartas. Verifique sua internet e tente de novo.");
+    const texto = criarTag("p", "", "Não foi possível carregar as cartas.");
     const botao = criarTag("button", "botao-tentar", "Tentar de novo");
 
-    // Quando clicar no botão, busca tudo de novo
     botao.addEventListener("click", buscarPokemons);
 
     mensagem.appendChild(texto);
     mensagem.appendChild(botao);
 }
 
-// Some com a mensagem (usado quando as cartas chegam)
+
+// --- ESCONDER MENSAGEM ---
 function esconderMensagem() {
-    mensagem.className = "mensagem escondida";
     mensagem.textContent = "";
+    mensagem.className = "mensagem escondida";
 }
 
 
-// ---------- PARTE 6: COMEÇAR ----------
-
-// Esta linha dá a partida: assim que a página abre, busca os Pokémon
+// --- INICIAR SITE ---
 buscarPokemons();
